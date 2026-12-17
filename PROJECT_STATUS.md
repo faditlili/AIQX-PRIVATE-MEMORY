@@ -9,7 +9,7 @@
 | المسار | آخر حالة موثقة | المرجع التفصيلي | شرط الاستئناف |
 |---|---|---|---|
 | AI-QUANT-X Trading Bot | Railway كان Online في فحص 2026-12-17؛ حالة Termux تحتاج تحققاً عند الاستئناف | [AIQX_MASTER_CONTEXT.md](./AIQX_MASTER_CONTEXT.md)، [INFRASTRUCTURE_INVENTORY.md](./INFRASTRUCTURE_INVENTORY.md) | افحص Git والفرع والاختبارات قبل التعديل |
-| Android Stage 0 | لا يوجد APK نهائي مثبت ومختبر مؤكداً في السجل | [AIQX_MASTER_CONTEXT.md](./AIQX_MASTER_CONTEXT.md) | احترام قيد الإنترنت وفحص Gradle/SDK قبل البناء |
+| Android App (Stage 0–7) | المخطط الكامل وسجل الأخطاء/الأدلة موثقان؛ لا يوجد APK نهائي مثبت ومختبر مؤكداً | [المخطط الهندسي](./docs/ANDROID_PROJECT_MASTER_PLAN.md)، [سجل الأخطاء والاختبارات](./docs/ANDROID_FAILURES_AND_TEST_EVIDENCE.md)، [السياق الرئيسي](./AIQX_MASTER_CONTEXT.md) | لا تنزيلات؛ افحص Gradle والـ branch والـ working tree أولاً، ثم Stage 0 وStage 1a |
 | Qwen المحلي | المستخدم أكد نجاح التكامل في Termux | [AIQX_MASTER_CONTEXT.md](./AIQX_MASTER_CONTEXT.md) | لا تخلط نجاح Termux مع تشغيل مستقل داخل APK |
 | Linux Full Boot | هدف استكشافي؛ لا يوجد إقلاع Linux مستقل مثبت لهذا الطراز في السجل | [AIQX_MASTER_CONTEXT.md](./AIQX_MASTER_CONTEXT.md) | لا تفليش أو فتح bootloader دون إذن |
 | Binance Historical Data | تحقق تاريخي لبيانات 30 يوماً؛ لا تفترض أن التنزيلات مستمرة | [AIQX_MASTER_CONTEXT.md](./AIQX_MASTER_CONTEXT.md)، [SESSION_LOG.md](./SESSION_LOG.md) | لا تنزيلات كبيرة قبل التحقق من الحاجة والإنترنت |
@@ -30,3 +30,11 @@
 4. افحص الحالة الحية من الأداة/الجهاز المختص.
 5. راجع [DECISIONS_LOG.md](./DECISIONS_LOG.md) قبل تغيير قرار سابق.
 6. لا تنفذ إجراءً مدمراً أو مكلفاً أو خارج النطاق دون إذن صريح.
+
+
+## Android — بوابة الحالة
+
+- **مخطط:** المنتج النهائي ومعماريته ومراحله موثقة في docs/ANDROID_PROJECT_MASTER_PLAN.md.
+- **أدلة تاريخية:** الاختبارات والنجاحات الجزئية والإخفاقات موثقة في docs/ANDROID_FAILURES_AND_TEST_EVIDENCE.md.
+- **غير مثبت:** APK نهائي موقع ومثبت، inference من داخل APK، نقل Trading Core، التخزين الكامل، والاختبارات الشاملة على الهاتف.
+- **متوقف بقيد المستخدم:** تنزيل SDK Platform/Build Tools/NDK/Gradle dependencies حتى إذن جديد.
