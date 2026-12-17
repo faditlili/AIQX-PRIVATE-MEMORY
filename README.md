@@ -5,6 +5,7 @@
 ## الملفات
 - [AIQX_MASTER_CONTEXT.md](./AIQX_MASTER_CONTEXT.md): السياق الرئيسي، الجهاز، المشاريع، القرارات والقيود.
 - [SESSION_LOG.md](./SESSION_LOG.md): سجل زمني للإنجازات والاختبارات والعوائق.
+- [INFRASTRUCTURE_INVENTORY.md](./INFRASTRUCTURE_INVENTORY.md): جرد موثق لحسابات Railway وCloudflare ومواردها وحالتها.
 
 ## قواعد
 - لا تحفظ أسرار وصول أو كلمات مرور أو API tokens هنا.
