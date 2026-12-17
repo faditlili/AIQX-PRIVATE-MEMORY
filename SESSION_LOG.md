@@ -42,3 +42,38 @@
 - تحقق سابق لبيانات BTC/ETH/BNB على 5m/15m/1h/4h لمدة يوم و30 يوماً.
 - أعداد klines المتوقعة وفجوات صفرية وفق مخرجات التحقق السابقة.
 - فروق funding الصغيرة بالميلي ثانية لا تعني بالضرورة فجوة بيانات.
+
+
+## 2026-12-17 — استعادة Railway وCloudflare وتوثيق الذاكرة
+
+### التحقق من الربط
+- Cloudflare whoami نجح، وتم الوصول إلى حساب Cloudflare واحد.
+- Railway whoami نجح عبر جلستي الربط؛ كلتاهما أعادتا هوية الحساب نفسها، وقائمة المشاريع كانت واحدة.
+
+### Railway — نتائج حية
+- مشروع `accomplished-possibility`، بيئة `production`.
+- `AI-QUANT-X` Online، replica واحدة تعمل، لا failures أو warnings/criticals، لا pending work.
+- آخر نشر SUCCESS على commit `4b438ab9d24514a51bfbd5e9e09dc905a3848dd8`، URL `ai-quant-x-production-af7d4c30.up.railway.app`، port 8080.
+- Volume 500MB على `/data` وBucket `ai-quant-x-offsite-backups`.
+- `hearty-consideration` Offline ولم يُنشر لها deployment.
+- لم يتم قراءة قيم متغيرات البيئة أو الأسرار.
+
+### Cloudflare — نتائج حية
+- حساب واحد، ID `5540376b39425667beaf5f7f0bbed8c6`.
+- أربعة Workers: `cloudflare-mcp-server`, `cotg-secure-bridge`, `cotg-secure-bridge-staging`, `web-service-monitor`.
+- تم استعراض مخططات Worker architecture للـ Workers الأربعة.
+- الجسر الأساسي يستخدم D1 `cotg-command-queue` وKV `cotg-secure-bridge-oauth`؛ staging يستخدم D1 وKV مستقلين.
+- Worker المراقبة يستخدم D1 `web_service_monitor_db`.
+- ظهرت أسماء secret bindings فقط، ولم تتم قراءة قيم الأسرار.
+- لم تظهر Zones أو Tunnels أو Pages أو Worker custom domains. Queues API أعاد قائمة فارغة.
+- D1 API أظهر num_tables=0 في قواعد البيانات الثلاث وقت الفحص؛ لا تستنتج منها عدم الاستخدام دون تحقق إضافي.
+
+### التغييرات على مستودع الذاكرة
+- أُنشئ `INFRASTRUCTURE_INVENTORY.md` لتوثيق الجرد وIDs وhostnames والحالة.
+- تم تحديث `AIQX_MASTER_CONTEXT.md` و`SESSION_LOG.md` لتسجيل النتائج.
+- كل فحوص Railway وCloudflare كانت قراءة فقط. لم يحدث deploy أو restart أو تعديل أو حذف.
+- لا تحفظ كلمات مرور أو tokens أو مفاتيح S3 أو Telegram أو pairing/owner codes أو قيم secrets.
+
+### الخطوة التالية
+- إن طلب المستخدم متابعة التحقيق، افحص تفاصيل Worker source/config أو إعدادات خدمة Railway المحددة دون تغييرها.
+- افحص سبب وجود قاعدة D1 باسم `cotg-command-queue` مع Queue API فارغ، عبر schema/query read-only إذا أذن المستخدم؛ لا تعدّل قواعد البيانات.
