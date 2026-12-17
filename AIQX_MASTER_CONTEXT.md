@@ -187,3 +187,30 @@ Ubuntu الحالية تعمل كبيئة userspace داخل PRoot فوق نوا
 - الخطوة التالية والقيود.
 
 هذا المرجع تجميعي قابل للتحديث، وليس نسخة حرفية كاملة من كل رسالة سابقة. عند وجود معلومة أحدث ومثبتة، أضفها مع تاريخها ولا تمحُ التاريخ القديم.
+
+
+## 12) Railway وCloudflare — جرد مباشر بتاريخ 2026-12-17
+تم التحقق من الحسابات عبر الأدوات المتصلة، ونتائج الجرد التفصيلية محفوظة في `INFRASTRUCTURE_INVENTORY.md`.
+
+### Railway
+- مساحة العمل الشخصية `faditlili's Projects`، مشروع `accomplished-possibility`، بيئة `production`.
+- خدمة `AI-QUANT-X` على `faditlili/AI-QUANT-X:main` كانت Online وقت الفحص، replica واحدة، آخر deployment SUCCESS على commit `4b438ab9d24514a51bfbd5e9e09dc905a3848dd8`.
+- URL: `ai-quant-x-production-af7d4c30.up.railway.app`، port 8080.
+- Volume `ai-quant-x-volume` 500MB في `/data`، وBucket `ai-quant-x-offsite-backups` في ams.
+- الخدمة الثانية `hearty-consideration` كانت Offline ولا deployment لها.
+- لم تكن هناك staged changes أو failures حديثة أو alerts عند الفحص.
+- لا تفترض أن Railway أُلغي؛ الخدمة كانت تعمل في وقت التحقق.
+- أسماء متغيرات البيئة تضمنت أسراراً؛ لا تحفظ أو تعرض قيمها.
+
+### Cloudflare
+- الحساب: `Faditlili10@gmail.com's Account`، ID `5540376b39425667beaf5f7f0bbed8c6`.
+- Workers: `cloudflare-mcp-server`, `cotg-secure-bridge`, `cotg-secure-bridge-staging`, `web-service-monitor`.
+- الجسر الأساسي والنسخة التجريبية يستخدمان D1 وKV منفصلين، وsecret binding names هي MCP_OWNER_CODE وPAIRING_CODE (القيم لا تُقرأ ولا تُحفظ).
+- Worker المراقبة يستخدم D1 باسم `web_service_monitor_db`.
+- لم تظهر Zones أو Tunnels أو Pages projects أو Worker custom domains في الحساب وقت الفحص؛ لا تعمم ذلك على حسابات أخرى.
+- تفاصيل IDs وWorker.dev hostnames وD1/KV موجودة في `INFRASTRUCTURE_INVENTORY.md`.
+- لا تحفظ Cloudflare secrets أو pairing codes أو tokens.
+
+### قواعد الاستئناف
+- RDC/Termux وUbuntu، Railway، Cloudflare، GitHub، Firecrawl، Data، Notion أدوات/بيئات مختلفة؛ لا تخلط أدوارها.
+- فحص Railway وCloudflare في هذه الجلسة كان read-only فقط؛ لا تعديل ولا نشر ولا حذف.
