@@ -214,3 +214,12 @@ Ubuntu الحالية تعمل كبيئة userspace داخل PRoot فوق نوا
 ### قواعد الاستئناف
 - RDC/Termux وUbuntu، Railway، Cloudflare، GitHub، Firecrawl، Data، Notion أدوات/بيئات مختلفة؛ لا تخلط أدوارها.
 - فحص Railway وCloudflare في هذه الجلسة كان read-only فقط؛ لا تعديل ولا نشر ولا حذف.
+
+
+## 13) مرجع Android الهندسي الشامل — 2026-12-17
+
+تم إنشاء وثيقتين تفصيليتين في مستودع الذاكرة لتكونا المرجع الأساسي لمشروع التطبيق:
+- [المخطط الهندسي الكامل](./docs/ANDROID_PROJECT_MASTER_PLAN.md): تعريف المنتج النهائي، حدود النطاق، المعمارية Kotlin/Compose + Python/Chaquopy + C++/JNI/llama.cpp، التخزين والشبكة وإدارة النماذج والتشخيص، المراحل Stage 0 إلى Stage 7، وبوابات القبول والانتقال من Railway.
+- [سجل الأخطاء والاختبارات والأدلة](./docs/ANDROID_FAILURES_AND_TEST_EVIDENCE.md): ما نجح وما فشل، حدود كل اختبار، أخطاء AAPT2/SDK/NDK/ADB/Gradle، ما لم يُثبت، ومصفوفة اختبارات القبول.
+
+**قاعدة الاستئناف:** اقرأ الوثيقتين قبل أي عمل Android. لا تعِد اختبار Qwen في Termux كأنه مجهول؛ النجاح هناك مثبت تاريخياً. ركّز على إثبات تشغيله من APK نفسه. لا تعتبر Kotlin compile أو استخراج ملف 50 MiB أو وجود command-line tools دليلاً على APK نهائي. قيد عدم تنزيل مكونات Google أو Gradle dependencies ما زال قائماً حتى إذن المستخدم.
