@@ -146,3 +146,9 @@
 - Quarantined (did not delete) two x86-64-only binaries found in the ARM64 SDK tree: the duplicate x86_64 CMake package and the newer Android CLI executable. Kept the ARM64 CMake and Java sdkmanager, which continues to work despite its deprecation notice.
 - ADB 37.0.1 is installed, with no attached device. Git/Python/Node/npm/GCC/Clang/Ninja are available.
 - Patched the GUI launcher existing-session branch to provide DISPLAY and PulseAudio to the interactive Ubuntu shell; bash syntax validated.
+
+
+## 2026-12-18 — NDK stability qualification
+- Verified the installed NDK source.properties revision is `31.0.16996043-beta1`.
+- Official Android NDK downloads currently identify r30 as LTS and r31 beta1 as prerelease; the published Linux ARM64 package is for r31 beta1, while r30 Linux is listed as x86_64. Thus the phone's native ARM64 toolchain is beta, not stable. Keep it pinned and validate each native project; a stable ARM64 LTS package or separate x86_64 build host is needed for a fully stable NDK path.
+- Shared-library probe passed; a real Gradle/AGP app build remains pending.
