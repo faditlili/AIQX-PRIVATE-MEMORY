@@ -260,3 +260,16 @@
 
 ### Next instruction
 - User requested updating this memory repository first, then inspecting the original Android repository file-by-file and comparing it with the work branch. Use actual repository contents and hashes, not assumptions from the workspace report. Do not merge/push or alter main during this audit.
+
+
+## 2026-12-19 — File-by-file parity audit against canonical AI-QUANT-X main
+
+- Updated private memory first, then cloned canonical AI-QUANT-X main separately at 4b438ab and the original Android Stage-0 repository main at f47e46f. Neither source repository was modified.
+- Canonical AI-QUANT-X main: 262 tracked files (97 runtime Python modules, 108 tests, 10 scripts, 47 other files). Android package has 72 Python sources (69 corresponding modules plus android_bridge.py, android_dashboard_api.py, telegram_notifier.py).
+- Runtime module parity: 38 identical, 31 modified, 28 missing.
+- Dashboard main has 12 files; Android has 11. Nine shared assets differ, two are identical, and pro_boot.js is missing as a separate asset but boot code is inline. Android bundle tests compare against local SOURCE-SHA256SUMS, not canonical main. Android API lacks /api/pro/market-intelligence.
+- Main engine lifecycle lock/rollback, diagnostics, Qwen advisory, training-data and Edge task paths are absent/reduced in Android. Multiple safety checks in coverage, indicators, correlation, symbol scanner, order book, optimizer, BT2, Edge and ML2 were reduced.
+- Native Qwen model import/chat UI exists but is not integrated into the engine advisory context. ML remains disabled and ML2 remains research-only. Telegram commands are partial. Backup is manual/local, not scheduled/offsite. No foreground service keeps the trading engine continuously alive.
+- Corrected prior test claim: tests/_env.py inserts project root first, so the earlier 262-test run cannot be claimed as testing app/src/main/python. Isolated selected regression runs against Android package produced 189 tests: 109 failures, 36 errors, 1 skipped; another 34 tests: 19 failures, 14 errors. The wider isolated suite was interrupted during a long optimizer noise test and is incomplete.
+- Android-specific tests remain 23 passed; Gradle debug build, zipalign and apksigner passed. No Android install/launch or real Qwen/PIN/Telegram device validation.
+- Full audit report: docs/ANDROID_PARITY_AUDIT_2026-12-19.md.
