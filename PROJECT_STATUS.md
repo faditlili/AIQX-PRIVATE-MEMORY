@@ -1,6 +1,6 @@
 # Project Status Dashboard — لوحة حالة المشاريع
 
-آخر تجميع موثق: 2026-12-18
+آخر تجميع موثق: 2026-12-18 (تحديث جلسة مسائية)
 
 > هذه لوحة تنقل سريعة وليست بديلاً عن التحقق الحي. كل حالة أدناه مؤرخة، ولا تُعامل اللقطة التاريخية كحالة حالية.
 
@@ -9,7 +9,7 @@
 | المسار | آخر حالة موثقة | المرجع التفصيلي | شرط الاستئناف |
 |---|---|---|---|
 | AI-QUANT-X Trading Bot | Railway كان Online في فحص 2026-12-17؛ حالة Termux تحتاج تحققاً عند الاستئناف | [AIQX_MASTER_CONTEXT.md](./AIQX_MASTER_CONTEXT.md)، [INFRASTRUCTURE_INVENTORY.md](./INFRASTRUCTURE_INVENTORY.md) | افحص Git والفرع والاختبارات قبل التعديل |
-| Android App (Stage 0–7) | المخطط الكامل وسجل الأخطاء/الأدلة موثقان؛ لا يوجد APK نهائي مثبت ومختبر مؤكداً | [المخطط الهندسي](./docs/ANDROID_PROJECT_MASTER_PLAN.md)، [سجل الأخطاء والاختبارات](./docs/ANDROID_FAILURES_AND_TEST_EVIDENCE.md)، [السياق الرئيسي](./AIQX_MASTER_CONTEXT.md) | لا تنزيلات؛ افحص Gradle والـ branch والـ working tree أولاً، ثم Stage 0 وStage 1a |
+| AI-QUANT-X-Android (Stage 0–7) | **الأولوية الحالية بعد قرار المستخدم في 2026-12-18**؛ لا يوجد APK نهائي مثبت ومختبر مؤكداً. يجب إعادة تحديد المصدر الصحيح ومطابقة متطلبات البناء مع الأدوات المثبتة قبل أي تعديل | [المخطط الهندسي](./docs/ANDROID_PROJECT_MASTER_PLAN.md)، [سجل الأخطاء والاختبارات](./docs/ANDROID_FAILURES_AND_TEST_EVIDENCE.md)، [السياق الرئيسي](./AIQX_MASTER_CONTEXT.md) | لا تنزيلات؛ افحص Gradle والـ branch والـ working tree أولاً، ثم Stage 0 وStage 1a |
 | Qwen المحلي | المستخدم أكد نجاح التكامل في Termux | [AIQX_MASTER_CONTEXT.md](./AIQX_MASTER_CONTEXT.md) | لا تخلط نجاح Termux مع تشغيل مستقل داخل APK |
 | Linux Full Boot على X6870 | تم تحديد GKI الحي بدقة: 6.1.157 / Google tag r23 / commit a8b0b542... / build 15601211. تم استخراج base DTB من vendor_boot مرجعي مطابق للبناء، لكن DTBO index 0 مفقود؛ OTA يثبت الحاجة إلى source DTBO من 150SP06 OP006. لا توجد Image مكتملة أو backup/rollback أو تجربة إقلاع. bootloader مقفل | [سجل Linux-X6870](./docs/LINUX_X6870_PROGRESS.md)، [تدقيق boot-chain وDTBO](./docs/X6870_STOCK_BOOTCHAIN_REVIEW.md)، [AIQX_MASTER_CONTEXT.md](./AIQX_MASTER_CONTEXT.md) | الحصول على DTBO مطابق والتحقق من module ABI، ثم إعداد نسخة build معزولة؛ لا unlock/flash قبل backups وrollback مثبتين وإذن منفصل |
 | Ubuntu Desktop على الهاتف | Ubuntu 24.04.5 ARM64 PRoot + XFCE عبر Termux:X11؛ التخزين مربوط؛ صوت PulseAudio نجح على مستوى الأمر دون تأكيد سمعي. NEBULA X redesign غير مكتمل بصرياً. المتصفح يفتح نافذة لكن الصفحة تبقى بيضاء/Loading؛ curl HTTPS يعمل؛ Epiphany/WebKit تحت التشخيص، وتعطيل sandbox كان اختباراً مؤقتاً غير آمن للاستخدام الدائم. YouTube/video/audio غير مختبرة. Clipboard Ubuntu→Android نجح، والعكس غير مثبت. | [سجل Linux-X6870](./docs/LINUX_X6870_PROGRESS.md) | إصلاح عرض الأيقونات والخلفية والتحقق بصورة؛ تحديد المتصفح وإصلاحه مع sandbox؛ ثم اختبار YouTube والفيديو والصوت؛ لاحقاً دمج التغييرات المثبتة في مصدر APK |
@@ -35,10 +35,21 @@
 
 ## Android — بوابة الحالة
 
-- **مخطط:** المنتج النهائي ومعماريته ومراحله موثقة في docs/ANDROID_PROJECT_MASTER_PLAN.md.
-- **أدلة تاريخية:** الاختبارات والنجاحات الجزئية والإخفاقات موثقة في docs/ANDROID_FAILURES_AND_TEST_EVIDENCE.md.
-- **غير مثبت:** APK نهائي موقع ومثبت، inference من داخل APK، نقل Trading Core، التخزين الكامل، والاختبارات الشاملة على الهاتف.
-- **متوقف بقيد المستخدم:** تنزيل SDK Platform/Build Tools/NDK/Gradle dependencies حتى إذن جديد.
+- **الأولوية الحالية:** استئناف مشروع تطبيق Android الأصلي AI-QUANT-X-Android (Stage 0–7)، وليس بوت التداول Python ولا مشروع Linux X6870.
+- **غير مثبت:** APK نهائي موقع ومثبت ومختبر end-to-end؛ نجاح أدوات البناء العامة لا يثبت توافق المشروع أو اكتمال التطبيق.
+- **الخطوة الأولى:** تحديد نسخة المصدر الصحيحة من مستودع Android، وفحص Gradle/AGP/SDK/NDK والـ working tree قبل أي تعديل أو تنزيل.
+- **قيد:** لا تنزيلات كبيرة أو تحديثات أدوات بلا تحقق من الحاجة والإنترنت؛ لا تفترض أن القيد القديم أُلغي تلقائياً.
+- **مرجع المعمارية والأدلة:** docs/ANDROID_PROJECT_MASTER_PLAN.md وdocs/ANDROID_FAILURES_AND_TEST_EVIDENCE.md.
+
+## قرار ترتيب المشاريع — 2026-12-18
+
+- الأولوية الحالية التي أكدها المستخدم: تطبيق Android الأصلي AI-QUANT-X-Android (Stage 0–7).
+- بوت AI-QUANT-X Python مشروع مستقل؛ لا تخلط شفرته أو فروعه مع تطبيق Android.
+- Linux X6870 مؤجل. أزيل تطبيقا Android ذوا الحزمتين `com.faditlili.linuxx6870` و`com.faditlili.linuxx6870.poc`، وتم التحقق من عدم تثبيتهما. ملفات المصدر بقيت محفوظة.
+- Termux وTermux:X11 بقيا مثبتين، وتم التحقق من مساري الحزمتين. المستخدم طلب الاحتفاظ بـ Termux:API أيضاً؛ لا تحذفه، لكن لا تدّعِ تحققاً حياً من تثبيت companion APK في هذه الجلسة.
+- عبر RDC تأكد وجود مجلدات `~/Linux-X6870/android-app` و`~/Linux-X6870/android-app-vnc-poc` و`~/AI-QUANT-X-ANDROID`. وجود المجلد الأخير لا يجعله مشروع Android؛ هو مسار بوت التداول Python المعروف.
+- حالة Ubuntu/XFCE بعد إزالة التطبيقين: `STATE=READY`، وTermux:X11 socket موجود. لم نوقف Ubuntu أو نحذفها.
+- جرد Termux/Ubuntu SDK السابق تاريخي ويجب إعادة التحقق منه عند بدء البناء؛ لا تعِد تثبيت ما هو موجود بالفعل.
 
 
 ### Clipboard bridge checkpoint — 2026-12-18
