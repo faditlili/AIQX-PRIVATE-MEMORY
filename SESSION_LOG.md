@@ -82,3 +82,30 @@
 
 ### الخطوة التالية
 - متابعة استخراج/مطابقة معلومات X6870 وDTB/DTBO والـ firmware بطرق read-only، والتحقق من سجل الجهاز المحلي قبل أي عملية بناء أو تنزيل جديدة.
+
+
+## 2026-12-18 — متابعة تدقيق Linux-X6870 واكتشاف مرجع GKI مطابق
+
+### فحص مباشر عبر RDC
+- اتصال localhost عبر RDC ناجح، وUbuntu 24.04.5 LTS ARM64 تعمل.
+- تأكد عدم وجود جلسة بناء نشطة؛ PID 18640 كان سجلاً قديماً. مخرجات GKI السابقة جزئية ولا تحتوي Image أو vmlinux أو modules.order.
+- مستودعا Infinix kernel وCMF المرجعي المحليان نظيفان.
+- تم التحقق read-only من X6870-OP / MT6878، Android 16، system incremental 301600017، vendor_dlkm وsystem_dlkm incremental 301600037، وODM/ODM_DLKM 301600014. هذه القيم تتوافق مع baseline 160SP03 الذي يشير إليه مرجع GKI.
+
+### اكتشاف مرجع X6870
+- العثور على sohamxda7/kernel_infinix_mt6878، الذي يحدد X6870 بالاسم الرمزي x6870_h781.
+- استنساخه محلياً إلى references/x6870-gki عند commit 0b202fc881c74ef232f7c2867f8965654efaf89e.
+- مراجعة release v6.1.195-5 وتقرير G1-G12؛ التقرير يسجل نجاح اختبارات module ABI لـ 588 وحدة X6870 وفحوص الرموز والـ hooks والتوقيع والإعدادات.
+- هذه الاختبارات لا تثبت إقلاع النواة على الجهاز، والمشروع Android GKI وليس توزيعة Linux مستقلة. لا تستخدم حزمة AnyKernel أو تعليمات التفليش.
+- المرجع يوفر stock config وقوائم الوحدات، لكنه لا يوفر X6870 DTS/DTB.
+
+### تجربة إعدادات stock config
+- مقارنة إعداد generic GKI السابق مع stock_config.txt أظهرت 14 اختلافاً.
+- في مجلد بناء مستقل، تم تشغيل make olddefconfig باستخدام إعداد X6870 الأصلي على مصدر Infinix.
+- بقيت 9 اختلافات، معظمها إصدارات Clang/LLD وpahole وبعض رموز التصحيح. إعدادات module signature protection وtrim unused symbols وmodule SCM version قُبلت.
+- لم يبدأ أي تجميع Kernel جديد.
+
+### ما بقي
+- DTS/DTB/DTBO مطابق لـ X6870-OP، ونسخ stock partition images، والنسخ الاحتياطي الكامل وخطة rollback ما زالت غير متوفرة.
+- لم يحدث unlock أو root أو flash أو partition write أو تعديل Android.
+- تم تحديث PROGRESS.md وSTABILITY_GATES.md محلياً لتوثيق هذه النتائج وتغيير حالة البوابات إلى جزئية/غير مستوفاة حسب الدليل.
