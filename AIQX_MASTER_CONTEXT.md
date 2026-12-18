@@ -151,6 +151,17 @@ Ubuntu الحالية تعمل كبيئة userspace داخل PRoot فوق نوا
 - أي متابعة يجب أن تتحقق من دعم الطراز المحدد والـ SoC والـ kernel والإقلاع والشاشة واللمس والشبكة والصوت والطاقة.
 - لا تفلش أو تفتح bootloader أو تعدل partitions في هذه المرحلة دون إذن صريح.
 
+## 8.1) تقدم مشروع Linux-X6870 — 2026-12-18
+
+سجل التقدم التفصيلي وبوابات الاستقرار في [docs/LINUX_X6870_PROGRESS.md](./docs/LINUX_X6870_PROGRESS.md). الخلاصة:
+- مساحة العمل المستقلة على الهاتف: `~/Linux-X6870`.
+- الجهاز X6870، MT6878، Android 16، ARM64، bootloader مقفل وslot `_b`.
+- مصدر Infinix kernel branch `15` commit `23fa422a03fe3cf108fee376be4b827708f39497`، لكنه لا يحتوي حالياً على X6870-specific DTS/DTB/defconfig كافية للـ bring-up.
+- CMF Phone 1 mainline مرجع MT6878 فقط، وليس device tree قابلاً للنقل إلى X6870.
+- Generic GKI build باستخدام Clang 18 جرى جزئياً ثم أوقف قبل Image؛ لا يوجد kernel image مكتمل أو boot test.
+- لم يحدث unlock أو flash أو تعديل partitions.
+- الخطوة التالية: جمع بيانات X6870 الدقيقة وDTB/DTBO والـ firmware المطابق بطرق read-only، مع إبقاء بوابات النسخ الاحتياطي والاسترجاع إلزامية.
+
 ## 9) قرارات وقيود مستمرة
 
 | القرار | الحالة |
