@@ -76,3 +76,14 @@
 | عدم تعديل أو دمج أو دفع تغييرات إلى main أثناء التدقيق | دائم | المقارنة أولاً، ثم تقرير الفجوات؛ أي porting لاحق في فرع العمل وبحماية التغييرات القائمة |
 | لا تعتبر APK debug دليلاً على تشغيل الجهاز | دائم | تثبيت وتشغيل Qwen وPIN وTelegram والمحرك على Android ما زال غير مثبت |
 | ML في Android يبقى disabled حتى اكتمال runtime وmodel وvalidation | قائم | لا تفعيله شكلياً عند confidence 54% |
+
+
+## 2026-12-19 — Corrected Android parity and test evidence
+
+| القرار | الحالة | ملاحظة |
+|---|---|---|
+| لا تنسب 262 اختباراً إلى Android package | دائم | tests/_env.py يضيف جذر المشروع الأصلي إلى sys.path؛ الاختبار المعزول أظهر regressions فعلية |
+| 23 Android tests ناجحة لا تثبت تكافؤ المشروع | دائم | تغطي اختبارات المصدر والواجهة المحددة فقط |
+| إصلاح P0 safety/lifecycle قبل استكمال الميزات | قائم | Engine lifecycle وcoverage وstrict data validation وEdge/BT2/ML2 |
+| تحديث Dashboard من canonical main وليس checksum محلي قديم | قائم | 9 ملفات مشتركة تختلف، وpro_boot.js غير موجود كملف مستقل، وmarket-intelligence route مفقود |
+| إبقاء ML مغلقاً | دائم | لا model artifact ولا inference dependencies متحققة، وML2 research evidence abstains |
