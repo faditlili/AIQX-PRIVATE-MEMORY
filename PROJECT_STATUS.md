@@ -11,7 +11,7 @@
 | AI-QUANT-X Trading Bot | Railway كان Online في فحص 2026-12-17؛ حالة Termux تحتاج تحققاً عند الاستئناف | [AIQX_MASTER_CONTEXT.md](./AIQX_MASTER_CONTEXT.md)، [INFRASTRUCTURE_INVENTORY.md](./INFRASTRUCTURE_INVENTORY.md) | افحص Git والفرع والاختبارات قبل التعديل |
 | Android App (Stage 0–7) | المخطط الكامل وسجل الأخطاء/الأدلة موثقان؛ لا يوجد APK نهائي مثبت ومختبر مؤكداً | [المخطط الهندسي](./docs/ANDROID_PROJECT_MASTER_PLAN.md)، [سجل الأخطاء والاختبارات](./docs/ANDROID_FAILURES_AND_TEST_EVIDENCE.md)، [السياق الرئيسي](./AIQX_MASTER_CONTEXT.md) | لا تنزيلات؛ افحص Gradle والـ branch والـ working tree أولاً، ثم Stage 0 وStage 1a |
 | Qwen المحلي | المستخدم أكد نجاح التكامل في Termux | [AIQX_MASTER_CONTEXT.md](./AIQX_MASTER_CONTEXT.md) | لا تخلط نجاح Termux مع تشغيل مستقل داخل APK |
-| Linux Full Boot | هدف استكشافي؛ لا يوجد إقلاع Linux مستقل مثبت لهذا الطراز في السجل | [AIQX_MASTER_CONTEXT.md](./AIQX_MASTER_CONTEXT.md) | لا تفليش أو فتح bootloader دون إذن |
+| Linux Full Boot على X6870 | تجهيز وتحليل أولي؛ لا توجد صورة Linux مكتملة أو تجربة إقلاع ناجحة. bootloader مقفل ولم يحدث تفليش | [سجل Linux-X6870](./docs/LINUX_X6870_PROGRESS.md)، [AIQX_MASTER_CONTEXT.md](./AIQX_MASTER_CONTEXT.md) | اجمع بيانات اللوحة وDTB/DTBO المطابق read-only؛ لا unlock/flash دون إذن منفصل ونسخ احتياطية وخطة استرجاع |
 | Binance Historical Data | تحقق تاريخي لبيانات 30 يوماً؛ لا تفترض أن التنزيلات مستمرة | [AIQX_MASTER_CONTEXT.md](./AIQX_MASTER_CONTEXT.md)، [SESSION_LOG.md](./SESSION_LOG.md) | لا تنزيلات كبيرة قبل التحقق من الحاجة والإنترنت |
 | Railway / Cloudflare | جرد قراءة فقط بتاريخ 2026-12-17 | [INFRASTRUCTURE_INVENTORY.md](./INFRASTRUCTURE_INVENTORY.md) | أعد الفحص قبل أي قرار تشغيلي |
 
