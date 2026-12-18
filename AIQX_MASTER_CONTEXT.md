@@ -151,16 +151,22 @@ Ubuntu الحالية تعمل كبيئة userspace داخل PRoot فوق نوا
 - أي متابعة يجب أن تتحقق من دعم الطراز المحدد والـ SoC والـ kernel والإقلاع والشاشة واللمس والشبكة والصوت والطاقة.
 - لا تفلش أو تفتح bootloader أو تعدل partitions في هذه المرحلة دون إذن صريح.
 
-## 8.1) تقدم مشروع Linux-X6870 — 2026-12-18
+## 8.1) تقدم مشروع Linux-X6870 — آخر تحديث 2026-12-18
 
-سجل التقدم التفصيلي وبوابات الاستقرار في [docs/LINUX_X6870_PROGRESS.md](./docs/LINUX_X6870_PROGRESS.md). الخلاصة:
-- مساحة العمل المستقلة على الهاتف: `~/Linux-X6870`.
-- الجهاز X6870، MT6878، Android 16، ARM64، bootloader مقفل وslot `_b`.
-- مصدر Infinix kernel branch `15` commit `23fa422a03fe3cf108fee376be4b827708f39497`، لكنه لا يحتوي حالياً على X6870-specific DTS/DTB/defconfig كافية للـ bring-up.
-- CMF Phone 1 mainline مرجع MT6878 فقط، وليس device tree قابلاً للنقل إلى X6870.
-- Generic GKI build باستخدام Clang 18 جرى جزئياً ثم أوقف قبل Image؛ لا يوجد kernel image مكتمل أو boot test.
-- لم يحدث unlock أو flash أو تعديل partitions.
-- الخطوة التالية: جمع بيانات X6870 الدقيقة وDTB/DTBO والـ firmware المطابق بطرق read-only، مع إبقاء بوابات النسخ الاحتياطي والاسترجاع إلزامية.
+السجلات التفصيلية:
+- [سجل Linux-X6870](./docs/LINUX_X6870_PROGRESS.md)
+- [تدقيق سلسلة الإقلاع وDTBO](./docs/X6870_STOCK_BOOTCHAIN_REVIEW.md)
+
+الخلاصة المحدثة:
+- مساحة العمل المستقلة: `~/Linux-X6870`. الجهاز X6870-OP / MT6878 / Android 16، bootloader مقفل، Verified Boot أخضر، slot `_b`.
+- Firmware الحي X6870-16.3.0.160SP03(OP004PF001AZ)، system incremental 301600017، vendor_dlkm/system_dlkm 301600037.
+- kernel الحي `6.1.157-android14-11-ga8b0b542991e-ab15601211` يطابق Google Android14 GKI 6.1 tag `android14-6.1-2025-12_r23`, commit `a8b0b542991eabd473658cc6e32f4d7eb5bcfc9c`, build ID `15601211`.
+- مصدر Infinix branch 15 لا يحتوي هذا commit ولا DTS خاصاً بـ MT6878/X6870؛ لا تعتبر تجربة GKI السابقة إعادة بناء للمصدر الحي.
+- تم الحصول على vendor_boot مرجعي exact-build والتحقق من SHA، واستخراج base DTB. لكنه MT6878-generic ولا يكفي دون DTBO index 0.
+- ملف الهاتف يحدد Goodix GW9598 وبصمة العرض nt37703a؛ شجرة X6870 تحدد FocalTech FT3683G ووحدة touch hash تطابق stock inventory. Vermagic الوحدة يختلف عن uname الحي ويحتاج تحقق ABI.
+- OTA metadata يثبت أن target DTBO يعتمد على source DTBO من 150SP06 OP006؛ source/target hashes محفوظة في وثيقة boot-chain. لم يتم تنزيل OTA كاملة.
+- لم تُبنَ Image مكتملة، ولم يحدث boot test أو unlock أو root أو flash أو partition write. النسخ الاحتياطي الكامل وrollback/rescue غير مثبتة.
+- الخطوة التالية: الحصول على DTBO المطابق، والتحقق من module ABI، ثم build-only معزول. لا boot test قبل استيفاء جميع بوابات الاستقرار.
 
 ## 9) قرارات وقيود مستمرة
 
@@ -236,11 +242,10 @@ Ubuntu الحالية تعمل كبيئة userspace داخل PRoot فوق نوا
 **قاعدة الاستئناف:** اقرأ الوثيقتين قبل أي عمل Android. لا تعِد اختبار Qwen في Termux كأنه مجهول؛ النجاح هناك مثبت تاريخياً. ركّز على إثبات تشغيله من APK نفسه. لا تعتبر Kotlin compile أو استخراج ملف 50 MiB أو وجود command-line tools دليلاً على APK نهائي. قيد عدم تنزيل مكونات Google أو Gradle dependencies ما زال قائماً حتى إذن المستخدم.
 
 
-## 14) Linux-X6870 — live audit update 2026-12-18
-- Live read-only identity via RDC: Infinix X6870-OP, MT6878, Android 16, system build 301600017; vendor_dlkm and system_dlkm incremental 301600037; ODM/ODM_DLKM 301600014; locked bootloader, Verified Boot green, slot _b.
-- Exact-device public GKI reference found and cloned locally: sohamxda7/kernel_infinix_mt6878, codename x6870_h781, commit 0b202fc881c74ef232f7c2867f8965654efaf89e. Its v6.1.195-5 report passes module ABI and build gates for 588 X6870 modules, but does not prove hardware boot or provide X6870 DTS/DTB.
-- Its stock firmware baseline 160SP03 / vendor_dlkm 301600037 matches the live vendor_dlkm incremental property.
-- X6870 stock config from the reference was processed by the Infinix source using olddefconfig in a separate output; 9 differences remain, mainly Clang/LLD and pahole versions plus optional debug symbols. No new kernel compilation.
-- Prior GKI output is partial only; no Image/vmlinux/modules.order. Local source repos are clean; no active build.
-- Exact board DTS/DTB/DTBO, verified stock partition images, full backups, rescue path and rollback remain outstanding. No unlock/root/flash/partition writes or Android changes.
-- Next: identify exact active hardware from exact-build sources, locate X6870-OP board assets, pin Android Clang r487747c, then validate build-only in an isolated output. No boot test until every stability gate is met.
+## 14) Linux-X6870 — exact boot-chain audit update 2026-12-18
+- The detailed evidence, artifact hashes and OTA parsing results are in docs/X6870_STOCK_BOOTCHAIN_REVIEW.md.
+- Exact live GKI source/build is identified as Android14-6.1-2025-12_r23, commit a8b0b542991eabd473658cc6e32f4d7eb5bcfc9c, build ID 15601211.
+- Exact-build community vendor_boot reference hash 029a68f0260686641d387eda6716a9239d9d827352c80c2a43dbec7e4bc0dce2; extracted base DTB hash 1f290e332831cded86dae776d52434f3de4d40d69b345a83f956c34bde437acf. Base tree is generic MT6878; DTBO index 0 remains missing.
+- Hardware evidence: Goodix GW9598 fingerprint, display IC nt37703a, FocalTech FT3683G touch module hash matches stock inventory. Module vermagic differs from live kernel and needs ABI/module-loader validation.
+- OTA metadata gives source DTBO hash 73da57de7ca599e22b204d3da735b76f2933f35deaaae082985cc9361feb348b and target hash 84be60c3cc366d3a00f64bb61c5c348bbcf7eeef002c788df9b0a5cce22300c3. Source image is from 150SP06 OP006; no exact source DTBO acquired.
+- No complete kernel image, full backups, tested rollback/rescue or boot test. No unlock/root/flash/partition writes or Android changes.
