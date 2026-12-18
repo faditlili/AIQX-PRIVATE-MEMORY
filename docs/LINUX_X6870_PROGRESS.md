@@ -148,3 +148,10 @@ Key verified findings:
 - Epiphany/WebKitGTK 46.5 was installed, but WebKit's bubblewrap sandbox cannot inspect `/dev/snd` under PRoot and the GUI browser aborts. A wrapper `linux-browser` and XFCE menu entry delegate links to Android's default browser; this fallback is not yet visually tested.
 - Termux API CLI 0.60.1 is installed. The phone's Termux source is F-Droid 0.119.0-beta.2; matching F-Droid companion APK Termux:API 0.54.1 was downloaded to Android Downloads (3.8 MiB, SHA256 `db1c0f87fa09453566ed3298a505a6dbac4817b0606351a68964ab921c03baf4`). Companion APK is not installed yet; clipboard get/set remains untested and awaits the user's Android installation approval.
 - No bootloader unlock, flashing, partition writes, root changes or firmware modifications. Android remains intact. Native Linux boot gates remain unchanged and unmet.
+
+
+### SDK architecture cleanup and final inventory — 2026-12-18
+- `sdkmanager --list_installed` works and lists Android platform 36, build-tools 36.1.0, platform-tools 37.0.3 and ARM64 CMake 3.22.1.
+- Two x86-64 executables had been placed inside the ARM64 SDK tree: CMake `3.22.1.google-x86_64` and the new `cmdline-tools/latest/bin/android` CLI. Both were moved, not deleted, to `/root/.cache/android-sdk-quarantine/`. The ARM64 CMake and Java-based sdkmanager still work. sdkmanager prints a deprecation notice; the proposed replacement binary is x86-64-only and cannot run on this ARM64 device.
+- ADB 37.0.1 is installed; `adb devices` reports no attached devices. Git, Python 3.12.3, Node 18.19.1, npm 9.2.0, GCC 13.3.0 and Ninja 1.11.1 are available.
+- Updated the GUI launcher so that when XFCE is already active it enters an Ubuntu shell with DISPLAY and PulseAudio variables set; script syntax passes.
