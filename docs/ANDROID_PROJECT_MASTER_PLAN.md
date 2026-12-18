@@ -130,3 +130,8 @@ Release APK موقّع، version/build/hash، تثبيت نظيف واختبار
 5. اختيار بيئة بناء واحدة قابلة للتكرار.
 6. بعد إذن الإنترنت فقط استكمال الأدوات.
 7. إغلاق Stage 0 بإثبات APK مثبت، ثم Stage 1a.
+
+
+## Audit checkpoint — 2026-12-19
+
+The Android work branch builds, but full parity is not established. See docs/ANDROID_PARITY_AUDIT_2026-12-19.md for the complete file-by-file inventory. P0 acceptance now explicitly requires restoring Engine lifecycle/rollback/cleanup, coverage retry/warmup, strict market/indicator/order-book validation, cooldown propagation, shared scanner client, optimizer worker safety, and BT2/Edge/ML2 input validation. P1 requires current canonical Dashboard Pro assets/API, Qwen advisory-only engine context, Telegram command parity, preflight/diagnostics, backup automation, and foreground service design. Do not mark these stages complete based on a debug APK build.
