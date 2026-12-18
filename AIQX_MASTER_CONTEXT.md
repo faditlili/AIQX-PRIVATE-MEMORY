@@ -259,3 +259,7 @@ Ubuntu الحالية تعمل كبيئة userspace داخل PRoot فوق نوا
 - Epiphany/WebKitGTK installed but fails to launch under PRoot due bubblewrap /dev/snd permission limitation; Android-browser handoff wrapper/menu entry exists, not yet visually tested.
 - Termux API CLI 0.60.1 installed. Matching F-Droid Termux:API 0.54.1 APK staged in Android Downloads; app not installed, so clipboard not yet functional/tested.
 - Native Linux boot remains a separate, blocked research track: no exact DTBO/full backups/rollback/rescue and no permission for bootloader/partition changes. Android remains intact.
+
+
+### Android SDK cleanup — 2026-12-18
+The ARM64 SDK inventory is verified. Two x86-64-only executables accidentally present in the SDK tree (duplicate CMake package and the replacement Android CLI binary) were moved, not deleted, to `/root/.cache/android-sdk-quarantine/`. ARM64 CMake 3.22.1 and Java `sdkmanager` remain functional; sdkmanager warns of deprecation because its suggested replacement is x86-64-only. ADB 37.0.1 is present but has no attached devices. The GUI launcher now sets DISPLAY/PulseAudio even when entering an already-running desktop session.
