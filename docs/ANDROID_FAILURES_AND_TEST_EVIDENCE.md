@@ -153,3 +153,15 @@ OpenJDK 21.0.13، Gradle 9.9.4، API 36، Build Tools 36.0.0، ADB 37.0.1، AAPT
 
 ## 10. بروتوكول تسجيل كل تجربة جديدة
 سجّل التاريخ والوقت، الجهاز والمعمارية، البيئة (Termux/Ubuntu PRoot/Code on the Go)، branch وcommit وworking tree، الأمر كاملاً، task وexit code، stdout/stderr أو مسار log، النتيجة PASS/FAIL/BLOCKED/NOT RUN، ما يثبته الاختبار وما لا يثبته، التنزيلات وحجمها إن عرف، الإصلاح واختبار الإغلاق. لا تغلق عائقاً دون إعادة اختبار ناجحة.
+
+
+## 2026-12-19 — Canonical main parity audit and isolated regression evidence
+
+- AI-QUANT-X main at 4b438ab has 262 tracked files; 97 runtime Python modules were compared with app/src/main/python: 38 identical, 31 modified, 28 missing.
+- 23 Android-specific tests passed and the 0.5.0 debug APK built and passed alignment/signature verification. No install/device runtime validation was performed.
+- Prior 262-test claim was corrected: tests/_env.py prepends the original project root, so it did not prove Android package parity.
+- Isolated tests configured to import app/src/main/python first: 189 selected tests -> 109 failures, 36 errors, 1 skipped; separate 34 tests -> 19 failures, 14 errors. Python runtime was Termux 3.14, not Chaquopy 3.12.
+- Concrete failures include order-book malformed/non-finite validation, symbol scanner shared MarketData/cooldown behavior, Edge missing-component reporting and database/input validation, ML2 int64 overflow and multi-symbol/group bootstrap, strict indicator timestamps, Engine lifecycle/diagnostics, coverage retry/backoff, and BT2 research validation.
+- These are source-level regression results, not Android device results. A wider isolated suite was stopped during a long optimizer noise test and is incomplete.
+- Dashboard asset comparison: 12 files in canonical main vs 11 packaged; 9 shared assets differ, 2 match, pro_boot.js is inline/missing as separate file; Android lacks /api/pro/market-intelligence.
+- Full details and module lists: docs/ANDROID_PARITY_AUDIT_2026-12-19.md.
