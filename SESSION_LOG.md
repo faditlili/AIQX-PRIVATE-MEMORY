@@ -109,3 +109,23 @@
 - DTS/DTB/DTBO مطابق لـ X6870-OP، ونسخ stock partition images، والنسخ الاحتياطي الكامل وخطة rollback ما زالت غير متوفرة.
 - لم يحدث unlock أو root أو flash أو partition write أو تعديل Android.
 - تم تحديث PROGRESS.md وSTABILITY_GATES.md محلياً لتوثيق هذه النتائج وتغيير حالة البوابات إلى جزئية/غير مستوفاة حسب الدليل.
+
+
+## 2026-12-18 — تدقيق سلسلة الإقلاع وDTBO لهاتف X6870
+
+### مطابقة مصدر النواة الحي
+- قراءة uname من الهاتف: 6.1.157-android14-11-ga8b0b542991e-ab15601211.
+- مطابقة مع Google GKI Android14-6.1-2025-12_r23، commit a8b0b542991eabd473658cc6e32f4d7eb5bcfc9c، build ID 15601211. مصدر Infinix المحلي لا يحتوي هذا commit ولا DTS خاصاً بـ MT6878؛ لذلك لا نعتبر بناء GKI السابق إعادة إنتاج للنواة الحية.
+
+### vendor_boot وDTB
+- شجرة X6870-OP exact-build في sohamxda7/device_infinix_x6870_h781 commit 3109e8e7ae38f3338fc37da5b112ccd95ebe8a2d تضبط FW 160SP03 / incremental 301600017 المطابق للهاتف.
+- الحصول على prebuilt vendor_boot-160SP03 المرجعي والتحقق من SHA256 029a68f0260686641d387eda6716a9239d9d827352c80c2a43dbec7e4bc0dce2.
+- استخراج DTB table وbase FDT وDTS؛ base FDT SHA256 1f290e332831cded86dae776d52434f3de4d40d69b345a83f956c34bde437acf. DTB يعرّف MT6878 عاماً، ويحتوي touch-panel generic وGoodix fingerprint، لكنه لا يحل تفاصيل اللوحة دون DTBO index 0.
+- حفظ artifacts في مجلد audit/artifacts/160SP03 محلياً، والتفاصيل في docs/X6870_STOCK_BOOTCHAIN_REVIEW.md.
+
+### أجهزة اللمس والبصمة وOTA
+- إعداد ODM الحي يحدد Goodix GW9598 وبصمة العرض nt37703a.
+- شجرة X6870 تحدد FocalTech FT3683G؛ hash الوحدة يطابق stock module inventory. لكن vermagic الوحدة g96f885be21ae يختلف عن uname الحي ga8b0b542991e-ab15601211؛ يلزم فحص ABI/module loader.
+- تم تحليل metadata فقط من OTA بحجم 461,902,265 بايت؛ لم تُنزل الحزمة كاملة. DTBO target 8MiB يعتمد على source DTBO من 150SP06 OP006. source hash 73da57de7ca599e22b204d3da735b76f2933f35deaaae082985cc9361feb348b، target hash 84be60c3cc366d3a00f64bb61c5c348bbcf7eeef002c788df9b0a5cce22300c3. تحديث DTBO يحتوي SOURCE_COPY وBROTLI_BSDIFF صغيراً وZERO، لذا يلزم source image المطابق.
+- لا يمكن قراءة /dev/block/by-name/dtbo من Termux، ولا يوجد adb device أو root. لم يحدث أي unlock/flash/partition write.
+- الحالة: base DTB متوفر، DTBO مفقود، full backups/rollback/rescue غير مثبتة، لا Image مكتملة ولا boot test.
