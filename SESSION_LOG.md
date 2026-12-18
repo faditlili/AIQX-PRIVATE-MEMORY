@@ -139,3 +139,10 @@
 - Epiphany 46.5 installed but WebKit sandbox startup fails under PRoot due to `/dev/snd` access. Added an Android-browser handoff wrapper/menu item; not yet visually tested.
 - Installed Termux API CLI 0.60.1 and staged matching F-Droid companion APK 0.54.1 in Android Downloads. Companion app not installed, so clipboard bridge is pending and not yet tested.
 - This is Ubuntu PRoot hosted by Android, not a native bootable Linux OS. No bootloader/partition/firmware changes.
+
+
+## 2026-12-18 — SDK architecture cleanup
+- SDK manager inventory succeeded: Android 36, build-tools 36.1.0, platform-tools 37.0.3 and ARM64 CMake 3.22.1.
+- Quarantined (did not delete) two x86-64-only binaries found in the ARM64 SDK tree: the duplicate x86_64 CMake package and the newer Android CLI executable. Kept the ARM64 CMake and Java sdkmanager, which continues to work despite its deprecation notice.
+- ADB 37.0.1 is installed, with no attached device. Git/Python/Node/npm/GCC/Clang/Ninja are available.
+- Patched the GUI launcher existing-session branch to provide DISPLAY and PulseAudio to the interactive Ubuntu shell; bash syntax validated.
