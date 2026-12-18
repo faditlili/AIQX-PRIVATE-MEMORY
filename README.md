@@ -13,6 +13,7 @@
 5. [جرد البنية التحتية](./INFRASTRUCTURE_INVENTORY.md) — لقطة Railway وCloudflare المؤرخة.
 6. [المخطط الهندسي الكامل لتطبيق Android](./docs/ANDROID_PROJECT_MASTER_PLAN.md) — الرؤية والمعمارية والمراحل وبوابات القبول.
 7. [سجل أخطاء Android والاختبارات](./docs/ANDROID_FAILURES_AND_TEST_EVIDENCE.md) — التجارب الناجحة والفاشلة والأدلة وما لم يُختبر.
+8. [سجل تقدم Linux على Infinix X6870](./docs/LINUX_X6870_PROGRESS.md) — مصادر النواة، تجارب البناء، عوائق دعم اللوحة، وبوابات الاستقرار.
 8. [دليل صيانة المستودع](./docs/REPOSITORY_GUIDE.md) — أين توضع المعلومات وكيفية منع التكرار.
 9. [قالب الجلسة](./templates/SESSION_TEMPLATE.md) — نموذج موحد لتوثيق الأعمال الجديدة.
 
