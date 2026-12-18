@@ -333,7 +333,7 @@ The installed NDK is `31.0.16996043-beta1`, not stable. Google's downloads page 
 - Debug APK built successfully 2026-12-19: package com.aiquantx.android, versionName 0.5.0-parity-hardening, versionCode 5, target SDK 36, ARM64.
 - APK size 214,397,951 bytes; SHA-256 4edef861cc376cbe4cd74e170453fe1e528a03f7cacd390fc1f4a7720bf679f2.
 - zipalign and apksigner verification passed (debug signing, v2).
-- 23 Android-specific tests passed. 262 original regression tests passed against Android-packaged Python modules. Python compileall passed.
+- 23 Android-specific tests passed. Python compileall passed. Correction: the prior 262-test result did not prove app-package coverage because tests/_env.py prepends the original project root to sys.path. Isolated tests with app/src/main/python first exposed regressions (189 selected: 109 failures, 36 errors, 1 skipped; a separate 34-test selection: 19 failures, 14 errors). These ran under Termux Python 3.14, not Android Chaquopy 3.12.
 - APK includes ARM64 native runtime, original Dashboard Pro bundle, Android Python bridge, market-data/integrity modules, and Telegram notifier. No GGUF is packaged by design.
 - APK copied to Android shared Downloads as AI-QUANT-X-Android-0.5.0-parity-hardening-debug.apk.
 - Artifact validation does not prove installation, first launch, real Android engine operation, GGUF inference, PIN lifecycle, or Telegram network commands.
@@ -353,3 +353,13 @@ The installed NDK is `31.0.16996043-beta1`, not stable. Google's downloads page 
 - Build complete parity matrix: original file/module → Android counterpart → identical/ported/partial/missing/intentionally excluded → evidence/tests → next action.
 - Review dashboard routes, engine dependencies, trading/risk/accounting, market data, indicators/strategies, news/sentiment, ML/ML2, Telegram, Qwen, storage/backup, auth/security, service lifecycle, and Android UI.
 - Only after inventory and matrix are complete, port missing modules in work branch while preserving existing changes. Do not change original main during comparison.
+
+
+### File-by-file parity audit result — 2026-12-19
+- Canonical AI-QUANT-X main at 4b438ab contains 262 tracked files: 97 runtime Python modules, 108 test files, 10 scripts, and 47 non-Python files.
+- Android app package: 72 Python source files, including 69 corresponding runtime modules and 3 Android-specific bridge/API/notifier modules. Of 97 canonical runtime modules: 38 identical, 31 modified, 28 missing.
+- Current Dashboard Pro Android snapshot differs from canonical main: 9 of 11 shared packaged files differ, 2 match, and pro_boot.js is absent as a separate asset (boot code is inline). Android checksum tests validate the local snapshot, not canonical main.
+- P0 regressions: engine lifecycle lock/rollback/cleanup, coverage retry/backoff/warmup, strict indicators, order-book validation, correlation cooldown propagation, symbol scanner shared client, optimizer worker lifecycle, BT2/Edge/ML2 input and research safety.
+- Missing/partial features: market intelligence route, preflight, Qwen engine advisory integration, full Telegram command parity, automatic/offsite backup, training archive/lifecycle manager, Edge runtime, historical downloader workflow, and continuous foreground service.
+- The original AI-QUANT-X-Android main at f47e46f is a 10-file Stage-0 spike, not the Python trading engine. Do not conflate it with AI-QUANT-X main.
+- Full report: docs/ANDROID_PARITY_AUDIT_2026-12-19.md in the private memory repository.
