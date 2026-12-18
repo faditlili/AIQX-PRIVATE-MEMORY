@@ -249,3 +249,13 @@ Ubuntu الحالية تعمل كبيئة userspace داخل PRoot فوق نوا
 - Hardware evidence: Goodix GW9598 fingerprint, display IC nt37703a, FocalTech FT3683G touch module hash matches stock inventory. Module vermagic differs from live kernel and needs ABI/module-loader validation.
 - OTA metadata gives source DTBO hash 73da57de7ca599e22b204d3da735b76f2933f35deaaae082985cc9361feb348b and target hash 84be60c3cc366d3a00f64bb61c5c348bbcf7eeef002c788df9b0a5cce22300c3. Source image is from 150SP06 OP006; no exact source DTBO acquired.
 - No complete kernel image, full backups, tested rollback/rescue or boot test. No unlock/root/flash/partition writes or Android changes.
+
+
+## Linux-X6870 — hosted Ubuntu desktop integration (2026-12-18)
+- Separate from native Linux boot research: Ubuntu 24.04.5 ARM64 runs under Termux PRoot with XFCE via Termux:X11. Existing GUI was user-confirmed; one-command GUI launcher `~/bin/linux-x6870-gui` was added and syntax-checked.
+- Android shared storage is available in Ubuntu at `/root/Android-Storage` with read/write verified.
+- PulseAudio bridge works at protocol level; Ubuntu client connects to Termux PulseAudio 17.0 and paplay test command succeeded.
+- Android dev stack: Java 21.0.13, Gradle 9.1.0, CMake 3.22.1, SDK platform 36/build-tools 36.1.0, adb, NDK 31.0.16996043. NDK Clang 23.0.1 compiled and verified an ELF64 AArch64 shared-library probe for API 24.
+- Epiphany/WebKitGTK installed but fails to launch under PRoot due bubblewrap /dev/snd permission limitation; Android-browser handoff wrapper/menu entry exists, not yet visually tested.
+- Termux API CLI 0.60.1 installed. Matching F-Droid Termux:API 0.54.1 APK staged in Android Downloads; app not installed, so clipboard not yet functional/tested.
+- Native Linux boot remains a separate, blocked research track: no exact DTBO/full backups/rollback/rescue and no permission for bootloader/partition changes. Android remains intact.
