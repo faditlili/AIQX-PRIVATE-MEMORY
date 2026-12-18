@@ -263,3 +263,7 @@ Ubuntu الحالية تعمل كبيئة userspace داخل PRoot فوق نوا
 
 ### Android SDK cleanup — 2026-12-18
 The ARM64 SDK inventory is verified. Two x86-64-only executables accidentally present in the SDK tree (duplicate CMake package and the replacement Android CLI binary) were moved, not deleted, to `/root/.cache/android-sdk-quarantine/`. ARM64 CMake 3.22.1 and Java `sdkmanager` remain functional; sdkmanager warns of deprecation because its suggested replacement is x86-64-only. ADB 37.0.1 is present but has no attached devices. The GUI launcher now sets DISPLAY/PulseAudio even when entering an already-running desktop session.
+
+
+### NDK stability qualification — 2026-12-18
+The installed NDK is `31.0.16996043-beta1`, not stable. Google's downloads page identifies r30 as LTS but lists its Linux package as x86_64; the Linux ARM64 package is listed for r31 beta1. Keep the beta NDK pinned per project and validate native builds. A fully stable native ARM64 NDK path is not currently established on this phone. The NDK compile probe passed, but a real Gradle/AGP app build remains pending.
