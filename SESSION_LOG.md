@@ -165,3 +165,41 @@
 - **Current conclusion:** one-way transfer Ubuntu → Android is demonstrated; Android → Ubuntu is unresolved. Do not claim full bidirectional clipboard synchronization or create permanent clipboard wrappers yet.
 - **Next investigation:** inspect Termux:X11 clipboard receiver/logging and selection ownership/event behavior, then run one controlled Android-to-X11 test while observing whether X11 receives a selection update. Avoid repeating the same copy/read loop without new instrumentation.
 - User asked to pause and continue tomorrow. Leave the environment and settings unchanged; no package reinstalls, permission changes, root, flashing, or partition modifications.
+
+## 2026-12-18 — NEBULA X desktop redesign and browser/YouTube investigation
+
+### User request
+- User asked for a complete futuristic redesign of the Ubuntu XFCE desktop, optimized for the portrait screen of the Infinix X6870, and said download size was not a concern.
+- User's immediate browser goal was simply to try YouTube (clarified with “اردت فقط تجربة يوتيوب”).
+
+### Desktop work and observed result
+- Prepared/installed Orchis dark teal theme assets, Tela Circle Dracula icon theme assets, and a NEBULA X wallpaper asset; adjusted panel/dock-related settings.
+- User screenshot after the theme attempt still showed a plain dark navy desktop, small File System/Home icons, and a partially styled bottom panel. User explicitly said the visible result had barely changed. Therefore the requested futuristic redesign is not complete.
+- Converted /usr/share/backgrounds/nebula-x-wallpaper.svg to PNG at 1080×2087 and wrote XFCE backdrop settings to point to the PNG. Set desktop icon-size property to 128 and label font-size to 18. The user has not supplied a screenshot proving the new wallpaper or larger icon artwork appeared.
+- Adjusted DesktopDefault/DesktopSizes metadata in the custom icon theme. An icon-cache update became slow/hung and was stopped; cache completion is unverified.
+- An earlier NEBULA backup path was noted as /root/.config/NEBULA-X/backups/20261218-130048; verify before depending on it.
+
+### Browser troubleshooting
+- User screenshot showed a browser window with address/search field and multiple tabs, but a blank white page and Loading…. This is not successful browsing.
+- curl from Ubuntu to https://example.com returned HTTP/2 200 and valid HTML; DNS/network reachability were working in those tests.
+- Epiphany is installed. WebKit startup under PRoot showed sandbox/device-access problems. Disabling the WebKit sandbox allowed child WebKit processes to start, but this disables a security boundary and is not suitable as a permanent safe fix.
+- A fresh private Epiphany profile attempt later aborted during profile migration with missing/moved web-app profile directory errors. Epiphany's stable operation is not verified.
+- Visible screenshot tab text included “Testing in Chromium”; visible browser identity was not conclusively mapped to the Epiphany processes. No verified Chromium executable/package was found in the Ubuntu PATH/package checks.
+- Configured /usr/local/bin/epiphany-x11 with temporary WebKit sandbox/compositing workarounds and updated XFCE browser launcher/helper settings. Final configuration has not been visually tested.
+- WebKit child processes appeared, but Epiphany's parent process exited shortly afterward. No rendered web page was verified.
+- YouTube page loading, video playback, audio, and hardware acceleration have not been tested successfully.
+
+### Accurate outcome
+- XFCE remains visible and a browser window can be opened.
+- Ubuntu HTTPS connectivity is demonstrated by curl.
+- Desktop redesign remains visually incomplete.
+- Browser rendering remains unresolved; YouTube playback/audio are untested.
+- No Android APK was rebuilt and no Android native app source was updated by these desktop experiments. Changes were in Ubuntu user-space packages/configuration only.
+- No bootloader/root/flash/partition/firmware changes occurred; no native Linux boot was attempted.
+
+### Next steps
+1. Inspect active XFCE session, actual display resolution/scaling and icon renderer; adjust icon artwork scale and label font separately, verifying every change with a fresh screenshot.
+2. Identify the exact executable behind the visible browser launcher/window.
+3. Prefer a safe Android-browser handoff or diagnose Epiphany using a clean profile with WebKit sandbox enabled. Do not leave WEBKIT_DISABLE_SANDBOX_THIS_IS_DANGEROUS=1 enabled for normal browsing.
+4. Once a normal page renders, test YouTube page loading, then video playback, then audio separately.
+5. Integrate only validated lifecycle/launcher fixes into the Android project source and rebuild/test the APK; do not claim the APK contains the current Termux/Ubuntu changes.
