@@ -318,3 +318,38 @@ The installed NDK is `31.0.16996043-beta1`, not stable. Google's downloads page 
 3. `AIQX-PRIVATE-MEMORY` = مستودع التوثيق والذاكرة.
 4. `Linux-X6870` = مشروع Ubuntu/XFCE وتطبيقاته؛ مؤجل حالياً، ومصادره محفوظة.
 5. لا تستخدم اسم `AI-QUWEN-X-Android` كاسم مستودع مؤكد؛ الاسم المثبت في السجل هو `AI-QUANT-X-Android`، واطلب تصحيح الاسم فقط إذا ظهر اختلاف في مصدر المستخدم.
+
+
+## 9) Android standalone integration checkpoint — 2026-12-19
+
+### Source/workspace identity
+- Android app repository: faditlili/AI-QUANT-X-Android.
+- Separate work repository: faditlili/AI-QUANT-X-Android-work.
+- Current local workspace: ~/AI-QUANT-X-ANDROID-QWEN-WORK, branch integration/qwen35-android-standalone, HEAD 8a7fd59.
+- This workspace is not the Python trading-bot clone ~/AI-QUANT-X-ANDROID. Never conflate them.
+- User requested updating this memory repository first, then reading the original Android repository file-by-file and comparing it with the work branch. Do not assume work branch equals or supersedes original main.
+
+### Build and test evidence
+- Debug APK built successfully 2026-12-19: package com.aiquantx.android, versionName 0.5.0-parity-hardening, versionCode 5, target SDK 36, ARM64.
+- APK size 214,397,951 bytes; SHA-256 4edef861cc376cbe4cd74e170453fe1e528a03f7cacd390fc1f4a7720bf679f2.
+- zipalign and apksigner verification passed (debug signing, v2).
+- 23 Android-specific tests passed. 262 original regression tests passed against Android-packaged Python modules. Python compileall passed.
+- APK includes ARM64 native runtime, original Dashboard Pro bundle, Android Python bridge, market-data/integrity modules, and Telegram notifier. No GGUF is packaged by design.
+- APK copied to Android shared Downloads as AI-QUANT-X-Android-0.5.0-parity-hardening-debug.apk.
+- Artifact validation does not prove installation, first launch, real Android engine operation, GGUF inference, PIN lifecycle, or Telegram network commands.
+
+### Port/parity work recorded
+- Original Dashboard Pro assets bundled byte-for-byte and mapped to in-process Android API routes without localhost server.
+- Android Python package contains trading engine and ported integrity/market-data/HTF/news/backtest helpers; regression tests run against packaged modules.
+- Native Qwen runtime uses llama.cpp/JNI and user-imported GGUF; model is not embedded.
+- App lock uses Android Keystore-backed PIN verification and lockout. Device lifecycle remains untested.
+- Telegram notifier uses aiohttp; credentials encrypted in Android Keystore; private-chat polling and paper-only commands added and unit-tested.
+- ML explicitly disabled because compatible inference dependencies and validated model artifact are absent. Do not flip a boolean or claim 54% threshold enables ML.
+- Workspace contains many modified/deleted/untracked files and pre-existing changes. Preserve all; no clean/reset/rebase/merge/push or main update without explicit permission.
+
+### Immediate next work
+- Inspect original Android repository actual default/main tree and every tracked file; compare directory inventory and content/hash against current work branch.
+- Separate original files, work-only additions, changed files, deletions, generated/build artifacts, and platform-specific substitutions.
+- Build complete parity matrix: original file/module → Android counterpart → identical/ported/partial/missing/intentionally excluded → evidence/tests → next action.
+- Review dashboard routes, engine dependencies, trading/risk/accounting, market data, indicators/strategies, news/sentiment, ML/ML2, Telegram, Qwen, storage/backup, auth/security, service lifecycle, and Android UI.
+- Only after inventory and matrix are complete, port missing modules in work branch while preserving existing changes. Do not change original main during comparison.
