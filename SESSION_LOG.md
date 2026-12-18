@@ -231,3 +231,32 @@
 
 ### الخطوة التالية
 - استئناف `AI-QUANT-X-Android`: تحديد نسخة Stage 0 الصحيحة من المستودع/الأرشيف، فحص Gradle/AGP/SDK/NDK والاعتماديات وGit status، ثم بناء تدريجي واختبار APK على الهاتف. لا تبدأ تنزيلات كبيرة أو تبديل toolchains قبل إثبات الحاجة.
+
+
+## 2026-12-19 — Android parity build and Telegram command integration
+
+### Workspace and branch
+- Continued only in ~/AI-QUANT-X-ANDROID-QWEN-WORK, branch integration/qwen35-android-standalone, HEAD observed as 8a7fd59.
+- Kept Python bot repository and its local changes separate. Preserved pre-existing Android workspace changes; no reset, clean, merge, or push.
+
+### Implemented
+- Added Telegram private-chat command polling, restricted by configured chat ID and sender ID. Commands: status, balance, performance, risk, positions, history, coverage, shadow-intel, count, pause/resume, and force-exit paper positions.
+- Force-exit uses a fresh live market price and refuses to close if no price is available. Added authorization and fail-closed unit tests.
+- Integrated polling start/stop with engine lifecycle; updated setup instructions to specify private chat.
+- Added docs/android/ORIGINAL_PARITY_STATUS.md describing ported modules, Android-specific substitutions, intentionally omitted server paths, and validation limits.
+- Version 0.5.0-parity-hardening / versionCode 5.
+
+### Tests and build
+- Android suite: 23 tests passed. Original regression suite: 262 tests passed against Android-packaged Python modules. Python compileall succeeded.
+- Gradle debug APK build: BUILD SUCCESSFUL. Package com.aiquantx.android, target SDK 36, versionCode 5, versionName 0.5.0-parity-hardening.
+- zipalign and apksigner verification passed. Debug signature only; not release APK.
+- APK size 214,397,951 bytes, SHA-256 4edef861cc376cbe4cd74e170453fe1e528a03f7cacd390fc1f4a7720bf679f2; copied to shared Downloads.
+
+### Not proven
+- APK not installed or launched on Android; ADB had no attached device.
+- No on-device GGUF import/inference, PIN lifecycle, Telegram bot exchange, or long-running engine test.
+- ML remains disabled; no compatible model artifact/dependency set validated.
+- No claim of final release or complete parity is justified by these tests.
+
+### Next instruction
+- User requested updating this memory repository first, then inspecting the original Android repository file-by-file and comparing it with the work branch. Use actual repository contents and hashes, not assumptions from the workspace report. Do not merge/push or alter main during this audit.
