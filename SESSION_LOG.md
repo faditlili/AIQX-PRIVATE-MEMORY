@@ -203,3 +203,31 @@
 3. Prefer a safe Android-browser handoff or diagnose Epiphany using a clean profile with WebKit sandbox enabled. Do not leave WEBKIT_DISABLE_SANDBOX_THIS_IS_DANGEROUS=1 enabled for normal browsing.
 4. Once a normal page renders, test YouTube page loading, then video playback, then audio separately.
 5. Integrate only validated lifecycle/launcher fixes into the Android project source and rebuild/test the APK; do not claim the APK contains the current Termux/Ubuntu changes.
+
+
+## 2026-12-18 مساءً — إعادة ترتيب المشاريع وإزالة تطبيقي Linux
+
+### قرار المستخدم
+- أوضح المستخدم أن الأولوية يجب أن تعود إلى مشروع تطبيق Android الأصلي بدلاً من مواصلة استنزاف الوقت في Linux X6870.
+- المشروع المقصود وفق اسم المستودع المسجل: `AI-QUANT-X-Android` (Stage 0–7). يجب إبقاؤه منفصلاً عن بوت التداول Python `AI-QUANT-X` وعن مستودع الذاكرة `AIQX-PRIVATE-MEMORY`.
+- المستخدم طلب الاحتفاظ بـ Termux:API لمشروع لاحق؛ لا تحذفه.
+
+### إجراءات RDC المنفذة والنتائج
+- الجهاز المتصل: `localhost`، RDC device ID `20aa6859-917f-4516-ab08-4810657e543e`.
+- فحص الحزم أكد وجود `com.termux` و`com.termux.x11`، ووجود تطبيقي Linux قبل الإزالة.
+- أمر `pm uninstall --user 0` فشل بخطأ داخلي Android AppOpsService؛ لم يُعتبر نجاحاً.
+- فتح واجهة إلغاء التثبيت عبر Android intent، وأكد المستخدم إتمام الإزالة لكل تطبيق على حدة.
+- تحقق لاحق بـ `pm path`: `com.faditlili.linuxx6870` و`com.faditlili.linuxx6870.poc` لم يعودا مثبتين.
+- تحقق `pm path` أكد بقاء Termux وTermux:X11.
+- Termux:API: طلب المستخدم صراحة إبقاءه. لم يُجرَ في هذه الجولة فحص package مباشر يثبت حالة companion APK؛ لا تدّعِ ذلك.
+- تحققت مجلدات المصدر: `~/Linux-X6870/android-app` و`~/Linux-X6870/android-app-vnc-poc` و`~/AI-QUANT-X-ANDROID` موجودة. لا تخلط مجلد بوت التداول `~/AI-QUANT-X-ANDROID` مع مستودع تطبيق Android.
+- فحص `~/bin/linux-x6870-app-status` بعد إزالة التطبيقين أعاد `STATE=READY` مع XFCE PID وX11 socket؛ Ubuntu/XFCE بقيت تعمل ولم تُحذف.
+
+### ما لم يحدث
+- لم تُحذف Ubuntu أو Termux أو Termux:X11 أو Termux:API عمداً.
+- لم تُحذف مجلدات المصدر أو النسخ الاحتياطية.
+- لم يبدأ بناء تطبيق Android ولم يُعدّل مستودعه في هذه الجولة.
+- لا يوجد APK نهائي مثبت ومختبر مؤكداً حتى الآن.
+
+### الخطوة التالية
+- استئناف `AI-QUANT-X-Android`: تحديد نسخة Stage 0 الصحيحة من المستودع/الأرشيف، فحص Gradle/AGP/SDK/NDK والاعتماديات وGit status، ثم بناء تدريجي واختبار APK على الهاتف. لا تبدأ تنزيلات كبيرة أو تبديل toolchains قبل إثبات الحاجة.
