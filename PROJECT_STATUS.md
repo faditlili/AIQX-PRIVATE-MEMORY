@@ -12,7 +12,7 @@
 | Android App (Stage 0–7) | المخطط الكامل وسجل الأخطاء/الأدلة موثقان؛ لا يوجد APK نهائي مثبت ومختبر مؤكداً | [المخطط الهندسي](./docs/ANDROID_PROJECT_MASTER_PLAN.md)، [سجل الأخطاء والاختبارات](./docs/ANDROID_FAILURES_AND_TEST_EVIDENCE.md)، [السياق الرئيسي](./AIQX_MASTER_CONTEXT.md) | لا تنزيلات؛ افحص Gradle والـ branch والـ working tree أولاً، ثم Stage 0 وStage 1a |
 | Qwen المحلي | المستخدم أكد نجاح التكامل في Termux | [AIQX_MASTER_CONTEXT.md](./AIQX_MASTER_CONTEXT.md) | لا تخلط نجاح Termux مع تشغيل مستقل داخل APK |
 | Linux Full Boot على X6870 | تم تحديد GKI الحي بدقة: 6.1.157 / Google tag r23 / commit a8b0b542... / build 15601211. تم استخراج base DTB من vendor_boot مرجعي مطابق للبناء، لكن DTBO index 0 مفقود؛ OTA يثبت الحاجة إلى source DTBO من 150SP06 OP006. لا توجد Image مكتملة أو backup/rollback أو تجربة إقلاع. bootloader مقفل | [سجل Linux-X6870](./docs/LINUX_X6870_PROGRESS.md)، [تدقيق boot-chain وDTBO](./docs/X6870_STOCK_BOOTCHAIN_REVIEW.md)، [AIQX_MASTER_CONTEXT.md](./AIQX_MASTER_CONTEXT.md) | الحصول على DTBO مطابق والتحقق من module ABI، ثم إعداد نسخة build معزولة؛ لا unlock/flash قبل backups وrollback مثبتين وإذن منفصل |
-| Ubuntu Desktop على الهاتف | Ubuntu 24.04.5 ARM64 PRoot + XFCE عبر Termux:X11؛ تخزين Android وصوت PulseAudio مربوطان؛ SDK مثبت، وNDK r31 beta1 (ليس LTS مستقراً). Termux:API clipboard companion بانتظار التثبيت. | [سجل Linux-X6870](./docs/LINUX_X6870_PROGRESS.md) | تثبيت APK المجهز ثم اختبار clipboard وcold-start للواجهة وبناء Gradle/AGP فعلي |
+| Ubuntu Desktop على الهاتف | Ubuntu 24.04.5 ARM64 PRoot + XFCE عبر Termux:X11؛ تخزين Android وصوت PulseAudio مربوطان؛ SDK مثبت، وNDK r31 beta1 (ليس LTS مستقراً). Clipboard sharing في Termux:X11 مفعّل؛ النقل Ubuntu→Android نجح، والاتجاه Android→Ubuntu ما زال غير عامل/غير مثبت (2026-12-18). | [سجل Linux-X6870](./docs/LINUX_X6870_PROGRESS.md) | تثبيت APK المجهز ثم اختبار clipboard وcold-start للواجهة وبناء Gradle/AGP فعلي |
 | Binance Historical Data | تحقق تاريخي لبيانات 30 يوماً؛ لا تفترض أن التنزيلات مستمرة | [AIQX_MASTER_CONTEXT.md](./AIQX_MASTER_CONTEXT.md)، [SESSION_LOG.md](./SESSION_LOG.md) | لا تنزيلات كبيرة قبل التحقق من الحاجة والإنترنت |
 | Railway / Cloudflare | جرد قراءة فقط بتاريخ 2026-12-17 | [INFRASTRUCTURE_INVENTORY.md](./INFRASTRUCTURE_INVENTORY.md) | أعد الفحص قبل أي قرار تشغيلي |
 
@@ -39,3 +39,7 @@
 - **أدلة تاريخية:** الاختبارات والنجاحات الجزئية والإخفاقات موثقة في docs/ANDROID_FAILURES_AND_TEST_EVIDENCE.md.
 - **غير مثبت:** APK نهائي موقع ومثبت، inference من داخل APK، نقل Trading Core، التخزين الكامل، والاختبارات الشاملة على الهاتف.
 - **متوقف بقيد المستخدم:** تنزيل SDK Platform/Build Tools/NDK/Gradle dependencies حتى إذن جديد.
+
+
+### Clipboard bridge checkpoint — 2026-12-18
+نتيجة اختبار Termux:X11: خيار Clipboard sharing مضبوط ON. النسخ من Ubuntu/X11 إلى Android نجح وتأكد بلصق النص في تطبيق Android. النسخ من Android إلى Ubuntu لم ينجح؛ قراءة X11 بقيت على النص القديم. لا تعتبر الحافظة ثنائية الاتجاه جاهزة. تفاصيل الاختبار والخطوة التشخيصية التالية في [سجل Linux-X6870](./docs/LINUX_X6870_PROGRESS.md).
