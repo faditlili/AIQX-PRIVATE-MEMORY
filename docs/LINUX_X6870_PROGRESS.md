@@ -124,3 +124,15 @@
 2. Locate X6870-OP DTS/DTB/DTBO and matching vendor firmware assets.
 3. Pin or reproduce the matching Android Clang r487747c toolchain, then validate the stock config in a separate build output.
 4. Keep build-only validation separate from boot testing. No boot test until all stability gates and rollback requirements are satisfied.
+
+
+## Exact stock boot-chain and DTBO audit — 2026-12-18
+A detailed evidence record is now maintained in [X6870_STOCK_BOOTCHAIN_REVIEW.md](./X6870_STOCK_BOOTCHAIN_REVIEW.md).
+
+Key verified findings:
+- Live kernel 6.1.157-android14-11-ga8b0b542991e-ab15601211 maps to Google's Android14 GKI 6.1 tag android14-6.1-2025-12_r23, full commit a8b0b542991eabd473658cc6e32f4d7eb5bcfc9c, CI build ID 15601211. The local Infinix source branch is not this GKI commit and contains no MT6878/X6870 DTS.
+- Exact-build community device tree sohamxda7/device_infinix_x6870_h781 commit 3109e8e7ae38f3338fc37da5b112ccd95ebe8a2d pins FW 160SP03 / incremental 301600017, matching the live phone.
+- Its stock vendor_boot reference SHA256 is 029a68f0260686641d387eda6716a9239d9d827352c80c2a43dbec7e4bc0dce2. Extracted base FDT SHA256 is 1f290e332831cded86dae776d52434f3de4d40d69b345a83f956c34bde437acf. The base tree is MT6878-generic; board-specific overlay index 0 is still required.
+- Phone configuration identifies Goodix GW9598 fingerprint and display IC nt37703a; the exact-device recovery tree identifies FocalTech FT3683G touch, and its module hash matches the stock X6870 module inventory. The module's vermagic differs from the live kernel release and requires ABI/module-loader validation.
+- OTA metadata analysis identified source DTBO hash 73da57de7ca599e22b204d3da735b76f2933f35deaaae082985cc9361feb348b and target hash 84be60c3cc366d3a00f64bb61c5c348bbcf7eeef002c788df9b0a5cce22300c3 (both 8 MiB). The target update depends on the source 150SP06 OP006 DTBO; only 627,208 bytes of metadata were downloaded, not the full OTA.
+- No exact DTBO, full partition backup, tested rollback or rescue path yet. No unlock/root/flash/partition writes or Android modifications.
