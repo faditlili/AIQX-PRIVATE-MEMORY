@@ -83,3 +83,44 @@
 - Infinix Open Source Portal: https://opensource.dev.infinixmobility.com/
 - Infinix MT6878 kernel source: https://github.com/infinix-note50xs/android_kernel_infinix_mt6878
 - CMF Mainline reference: https://github.com/rajmahavir/cmf-mainline
+
+
+## Live audit update — 2026-12-18
+
+### Device and firmware identity verified read-only through RDC
+- Infinix X6870 / X6870-OP, product device Infinix-X6870, SoC MT6878, Android 16.
+- System fingerprint: Infinix/X6870-OP/Infinix-X6870:16/BP2A.250605.031.A3/301600017.
+- Live partition build properties include vendor_dlkm incremental 301600037, system_dlkm incremental 301600037, product/system incremental 301600037, and ODM/ODM_DLKM incremental 301600014.
+- This matches the 160SP03 reference's vendor_dlkm baseline 301600037 and is consistent with the published X6870 OTA postcondition metadata. It does not replace the need to acquire and verify exact stock partition images.
+- Bootloader remains locked, Verified Boot green, active slot _b.
+
+### Exact X6870 GKI reference found
+- Cloned public repository to local read-only reference path: references/x6870-gki.
+- Repository: https://github.com/sohamxda7/kernel_infinix_mt6878
+- Main commit: 0b202fc881c74ef232f7c2867f8965654efaf89e (2026-12-17).
+- Identifies X6870 codename x6870_h781.
+- Release v6.1.195-5, kernel 6.1.195-android14-11-gdc66390f7ca4.
+- Its CI report says G1-G12 pass, including ABI checks for 588 X6870 stock modules across vendor_boot/vendor_dlkm/odm_dlkm/system_dlkm, symbol CRC/export checks, vendor hooks, signing certificate and config checks.
+- These are build and module-compatibility checks, not proof of a successful boot on X6870 and not a mainline Linux distro port.
+- Release pins firmware 160SP03 / vendor_dlkm incremental 301600037, matching the live vendor_dlkm incremental property.
+- The repo includes stock config and module inventories, but no X6870 DTS/DTB. Its source archive is Google Android common GKI source. Do not flash its AnyKernel package.
+
+### Stock config validation
+- The exact-device reference includes ci/checks/common/stock_config.txt for Linux/arm64 6.1.157.
+- Compared it with the earlier partial generic GKI config: 14 differences.
+- In a separate output directory, copied the stock config and ran make olddefconfig against the Infinix source tree.
+- Result: 9 differences remain, mainly Android Clang/LLD 17 vs Ubuntu Clang/LLD 18, pahole version, and optional debug symbols absent from the source. Key settings including CONFIG_MODULE_SIG_PROTECT=y, CONFIG_TRIM_UNUSED_KSYMS=y and CONFIG_MODULE_SCMVERSION=y are accepted.
+- This validates configuration processing only; no new kernel compilation was started.
+
+### Current build state and limits
+- RDC shows no active build session. The previously logged PID 18640 was stale.
+- Partial output still has .config/intermediate objects only; no Image, vmlinux or modules.order.
+- Local Infinix and CMF source repositories remain clean.
+- Exact X6870 DTS/DTB/DTBO and verified stock partition images are still missing. Full backup, rescue path and rollback remain unproven.
+- No bootloader unlock, root, flashing, partition writes or Android modifications occurred.
+
+### Next safe steps
+1. Identify the exact active panel/touch/sensor hardware from trusted exact-build sources; do not infer the active panel from the broad module inventory.
+2. Locate X6870-OP DTS/DTB/DTBO and matching vendor firmware assets.
+3. Pin or reproduce the matching Android Clang r487747c toolchain, then validate the stock config in a separate build output.
+4. Keep build-only validation separate from boot testing. No boot test until all stability gates and rollback requirements are satisfied.
