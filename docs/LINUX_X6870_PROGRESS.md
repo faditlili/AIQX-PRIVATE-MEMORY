@@ -136,3 +136,15 @@ Key verified findings:
 - Phone configuration identifies Goodix GW9598 fingerprint and display IC nt37703a; the exact-device recovery tree identifies FocalTech FT3683G touch, and its module hash matches the stock X6870 module inventory. The module's vermagic differs from the live kernel release and requires ABI/module-loader validation.
 - OTA metadata analysis identified source DTBO hash 73da57de7ca599e22b204d3da735b76f2933f35deaaae082985cc9361feb348b and target hash 84be60c3cc366d3a00f64bb61c5c348bbcf7eeef002c788df9b0a5cce22300c3 (both 8 MiB). The target update depends on the source 150SP06 OP006 DTBO; only 627,208 bytes of metadata were downloaded, not the full OTA.
 - No exact DTBO, full partition backup, tested rollback or rescue path yet. No unlock/root/flash/partition writes or Android modifications.
+
+
+## Hosted Ubuntu desktop environment on the X6870 — 2026-12-18 (separate from native Linux boot)
+- Ubuntu 24.04.5 ARM64 remains installed through Termux `proot-distro`; this is a hosted user-space environment, not a native/bootable Linux port.
+- Termux:X11 1.03.01+20261208-1 and XFCE are installed; the user previously confirmed the desktop appeared. XFCE processes were still active during this follow-up.
+- Added Termux launcher `~/bin/linux-x6870-gui` to start/reuse Termux:X11, start PulseAudio and enter Ubuntu XFCE. Syntax validated; cold-start/reboot behavior is not yet tested.
+- Android shared storage is available inside Ubuntu as `/root/Android-Storage` -> `/storage/emulated/0`; read/write tests passed. Existing AI-QUANT-X folders were visible and not modified.
+- Audio bridge: Termux PulseAudio 17.0 over loopback TCP; Ubuntu pulseaudio-utils installed. `pactl info` connected and a generated WAV was sent through `paplay` successfully. Actual user-perceived volume/quality remains unconfirmed.
+- Android build environment confirmed: Java 21.0.13, Gradle 9.1.0, CMake 3.22.1, Android SDK platform 36, build-tools 36.1.0, adb, NDK 31.0.16996043. NDK toolchain path is in PATH; Clang 23.0.1 compiled a test shared library verified as ELF64 AArch64 for API 24.
+- Epiphany/WebKitGTK 46.5 was installed, but WebKit's bubblewrap sandbox cannot inspect `/dev/snd` under PRoot and the GUI browser aborts. A wrapper `linux-browser` and XFCE menu entry delegate links to Android's default browser; this fallback is not yet visually tested.
+- Termux API CLI 0.60.1 is installed. The phone's Termux source is F-Droid 0.119.0-beta.2; matching F-Droid companion APK Termux:API 0.54.1 was downloaded to Android Downloads (3.8 MiB, SHA256 `db1c0f87fa09453566ed3298a505a6dbac4817b0606351a68964ab921c03baf4`). Companion APK is not installed yet; clipboard get/set remains untested and awaits the user's Android installation approval.
+- No bootloader unlock, flashing, partition writes, root changes or firmware modifications. Android remains intact. Native Linux boot gates remain unchanged and unmet.
