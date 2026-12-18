@@ -1,6 +1,6 @@
 # AIQX Master Context — الذاكرة الرئيسية
 
-آخر تحديث: 2026-12-17  
+آخر تحديث: 2026-12-18 (إعادة ترتيب الأولويات وتحديث حالة التطبيقات)  
 المالك: المستخدم  
 الغرض: مرجع مستمر لاستئناف العمل بين المحادثات. هذا الملف تجميعي من المعلومات المتاحة والموثقة في سياق العمل، وليس تفريغاً حرفياً لكل المحادثات.
 
@@ -288,3 +288,33 @@ The installed NDK is `31.0.16996043-beta1`, not stable. Google's downloads page 
 - A wrapper /usr/local/bin/epiphany-x11 and XFCE browser launcher/helper settings were written, but final visual operation is unverified. Visible browser tab text said “Testing in Chromium”; do not assume it maps to Epiphany. Identify actual executable before next changes.
 - Prefer safe Android-browser handoff or restore WebKit sandbox and debug a clean profile. Do not browse sensitive sites with WebKit sandbox disabled.
 - No Android APK rebuild/source integration, bootloader/root/flash/partition/firmware modification, or native Linux boot occurred in this work.
+
+
+## 13) إعادة ترتيب الأولويات وحالة الهاتف — 2026-12-18 مساءً
+
+### الأولوية الحالية
+- أكد المستخدم أن الأولوية الآن هي العودة إلى مشروع تطبيق Android الأصلي `AI-QUANT-X-Android` (Stage 0–7)، وليس مواصلة مشروع Linux X6870.
+- المقصود تطبيق Android مستقل ينتج APK قابلاً للتثبيت، وليس بوت التداول Python ولا تشغيل التطبيق داخل Termux.
+- لا يوجد حتى الآن دليل موثق على APK نهائي مثبت ومختبر end-to-end أو على inference داخل APK. لا تخلط نجاح Kotlin compilation أو توفر أدوات البناء مع اكتمال التطبيق.
+- مستودع التطبيق المعروف: `https://github.com/faditlili/AI-QUANT-X-Android`، ومستودع العمل المعروف: `https://github.com/faditlili/AI-QUANT-X-Android-work`. يجب فحص أي ZIP/نسخة Stage 0 المصححة المشار إليها في السجل قبل اختيار مصدر العمل؛ لا تفترض أن مجلد `~/AI-QUANT-X-ANDROID` هو التطبيق، فهذا المسار موثق لبوت التداول Python.
+
+### قرار Linux X6870
+- أوقف المستخدم العمل الحالي على تطبيق Linux وقرر تأجيل تطويره إلى المستقبل.
+- عبر RDC تم التحقق من إزالة التطبيقين: `com.faditlili.linuxx6870` و`com.faditlili.linuxx6870.poc`.
+- بقيت حزم Termux وTermux:X11 مثبتة (تم التحقق باستخدام `pm path`). المستخدم طلب صراحة الاحتفاظ بـ Termux:API وعدم حذفه؛ لا تنفذ إزالة له.
+- بقيت ملفات المصدر المحلية: `~/Linux-X6870/android-app` و`~/Linux-X6870/android-app-vnc-poc`، كما بقي مجلد `~/AI-QUANT-X-ANDROID`. لا تحذف هذه المجلدات أو النسخ الاحتياطية.
+- بعد إزالة تطبيقي Linux، أعاد فحص RDC حالة backend: `STATE=READY` مع XFCE PID وX11 socket. Ubuntu/XFCE لم تُحذف ولم تُوقف.
+- إزالة تطبيقي Android لا تعني حذف Termux:X11 أو Ubuntu أو ملفات المصدر.
+
+### بيئة التطوير — تفسير دقيق
+- توجد سجلات جرد سابقة لأدوات Termux/Ubuntu، منها Java 21 وGradle وAndroid SDK API 36 وBuild Tools وCMake/Clang/Ninja وPython وNode، لكن الإصدارات والمواقع اختلفت بين Termux وUbuntu وبين جلسات مختلفة. لا تنقل إصداراً من بيئة إلى الأخرى ولا تصفه بأنه متحقق حالياً دون فحص مباشر.
+- سُجل NDK `31.0.16996043-beta1` في Ubuntu على أنه beta وليس stable؛ shared-library probe نجح، لكن ذلك لا يثبت نجاح بناء تطبيق Gradle/AGP حقيقي.
+- المستخدم يريد استخدام Termux/Ubuntu كبيئة تطوير وبناء، مع إبقاء Termux:X11 وTermux:API لمشاريع مستقبلية، وليس الاستمرار في تطوير Linux desktop الآن.
+- عند الاستئناف: افحص مستودع Android الصحيح، branch/status/diff، ملفات Gradle والاعتماديات والإصدارات المثبتة، ثم نفذ build مرحلياً دون تنزيلات غير لازمة. لا تستبدل المصدر الأصلي.
+
+### بروتوكول عدم الخلط
+1. `AI-QUANT-X` = بوت تداول Python.
+2. `AI-QUANT-X-Android` = تطبيق Android الأصلي Stage 0–7.
+3. `AIQX-PRIVATE-MEMORY` = مستودع التوثيق والذاكرة.
+4. `Linux-X6870` = مشروع Ubuntu/XFCE وتطبيقاته؛ مؤجل حالياً، ومصادره محفوظة.
+5. لا تستخدم اسم `AI-QUWEN-X-Android` كاسم مستودع مؤكد؛ الاسم المثبت في السجل هو `AI-QUANT-X-Android`، واطلب تصحيح الاسم فقط إذا ظهر اختلاف في مصدر المستخدم.
