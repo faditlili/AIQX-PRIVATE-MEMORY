@@ -129,3 +129,13 @@
 - تم تحليل metadata فقط من OTA بحجم 461,902,265 بايت؛ لم تُنزل الحزمة كاملة. DTBO target 8MiB يعتمد على source DTBO من 150SP06 OP006. source hash 73da57de7ca599e22b204d3da735b76f2933f35deaaae082985cc9361feb348b، target hash 84be60c3cc366d3a00f64bb61c5c348bbcf7eeef002c788df9b0a5cce22300c3. تحديث DTBO يحتوي SOURCE_COPY وBROTLI_BSDIFF صغيراً وZERO، لذا يلزم source image المطابق.
 - لا يمكن قراءة /dev/block/by-name/dtbo من Termux، ولا يوجد adb device أو root. لم يحدث أي unlock/flash/partition write.
 - الحالة: base DTB متوفر، DTBO مفقود، full backups/rollback/rescue غير مثبتة، لا Image مكتملة ولا boot test.
+
+
+## 2026-12-18 — Ubuntu desktop integration follow-up
+- Confirmed Ubuntu 24.04.5 ARM64 PRoot and active XFCE/Termux:X11 session; added `~/bin/linux-x6870-gui` as a one-command desktop entry point (syntax checked; cold-start test pending).
+- Shared Android storage is mapped to `/root/Android-Storage`; read/write verified, no project files altered.
+- PulseAudio 17.0 is running in Termux; Ubuntu's PulseAudio client connected and a WAV playback command succeeded. Actual audible output still needs user confirmation.
+- Android development stack confirmed: Java 21, Gradle 9.1, CMake 3.22.1, SDK platform 36, build-tools 36.1.0, adb and NDK 31.0.16996043. NDK Clang 23.0.1 produced a valid AArch64 shared-library probe for Android API 24.
+- Epiphany 46.5 installed but WebKit sandbox startup fails under PRoot due to `/dev/snd` access. Added an Android-browser handoff wrapper/menu item; not yet visually tested.
+- Installed Termux API CLI 0.60.1 and staged matching F-Droid companion APK 0.54.1 in Android Downloads. Companion app not installed, so clipboard bridge is pending and not yet tested.
+- This is Ubuntu PRoot hosted by Android, not a native bootable Linux OS. No bootloader/partition/firmware changes.
