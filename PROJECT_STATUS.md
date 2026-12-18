@@ -9,7 +9,7 @@
 | المسار | آخر حالة موثقة | المرجع التفصيلي | شرط الاستئناف |
 |---|---|---|---|
 | AI-QUANT-X Trading Bot | Railway كان Online في فحص 2026-12-17؛ حالة Termux تحتاج تحققاً عند الاستئناف | [AIQX_MASTER_CONTEXT.md](./AIQX_MASTER_CONTEXT.md)، [INFRASTRUCTURE_INVENTORY.md](./INFRASTRUCTURE_INVENTORY.md) | افحص Git والفرع والاختبارات قبل التعديل |
-| AI-QUANT-X-Android (Stage 0–7) | **الأولوية الحالية بعد قرار المستخدم في 2026-12-18**؛ لا يوجد APK نهائي مثبت ومختبر مؤكداً. يجب إعادة تحديد المصدر الصحيح ومطابقة متطلبات البناء مع الأدوات المثبتة قبل أي تعديل | [المخطط الهندسي](./docs/ANDROID_PROJECT_MASTER_PLAN.md)، [سجل الأخطاء والاختبارات](./docs/ANDROID_FAILURES_AND_TEST_EVIDENCE.md)، [السياق الرئيسي](./AIQX_MASTER_CONTEXT.md) | لا تنزيلات؛ افحص Gradle والـ branch والـ working tree أولاً، ثم Stage 0 وStage 1a |
+| AI-QUANT-X-Android (Stage 0–7) | **نسخة Debug 0.5.0 بُنيت بنجاح في 2026-12-19، وتم التحقق من المحاذاة والتوقيع ومحتويات APK واختبارات المصدر؛ لم تثبت أو تختبر end-to-end على الهاتف بعد.** مساحة العمل الحالية فرع integration/qwen35-android-standalone وليست دليلاً على تكافؤ فرع main الأصلي. | [المخطط الهندسي](./docs/ANDROID_PROJECT_MASTER_PLAN.md)، [سجل الأخطاء والاختبارات](./docs/ANDROID_FAILURES_AND_TEST_EVIDENCE.md)، [السياق الرئيسي](./AIQX_MASTER_CONTEXT.md) | لا تنزيلات؛ افحص Gradle والـ branch والـ working tree أولاً، ثم Stage 0 وStage 1a |
 | Qwen المحلي | المستخدم أكد نجاح التكامل في Termux | [AIQX_MASTER_CONTEXT.md](./AIQX_MASTER_CONTEXT.md) | لا تخلط نجاح Termux مع تشغيل مستقل داخل APK |
 | Linux Full Boot على X6870 | تم تحديد GKI الحي بدقة: 6.1.157 / Google tag r23 / commit a8b0b542... / build 15601211. تم استخراج base DTB من vendor_boot مرجعي مطابق للبناء، لكن DTBO index 0 مفقود؛ OTA يثبت الحاجة إلى source DTBO من 150SP06 OP006. لا توجد Image مكتملة أو backup/rollback أو تجربة إقلاع. bootloader مقفل | [سجل Linux-X6870](./docs/LINUX_X6870_PROGRESS.md)، [تدقيق boot-chain وDTBO](./docs/X6870_STOCK_BOOTCHAIN_REVIEW.md)، [AIQX_MASTER_CONTEXT.md](./AIQX_MASTER_CONTEXT.md) | الحصول على DTBO مطابق والتحقق من module ABI، ثم إعداد نسخة build معزولة؛ لا unlock/flash قبل backups وrollback مثبتين وإذن منفصل |
 | Ubuntu Desktop على الهاتف | Ubuntu 24.04.5 ARM64 PRoot + XFCE عبر Termux:X11؛ التخزين مربوط؛ صوت PulseAudio نجح على مستوى الأمر دون تأكيد سمعي. NEBULA X redesign غير مكتمل بصرياً. المتصفح يفتح نافذة لكن الصفحة تبقى بيضاء/Loading؛ curl HTTPS يعمل؛ Epiphany/WebKit تحت التشخيص، وتعطيل sandbox كان اختباراً مؤقتاً غير آمن للاستخدام الدائم. YouTube/video/audio غير مختبرة. Clipboard Ubuntu→Android نجح، والعكس غير مثبت. | [سجل Linux-X6870](./docs/LINUX_X6870_PROGRESS.md) | إصلاح عرض الأيقونات والخلفية والتحقق بصورة؛ تحديد المتصفح وإصلاحه مع sandbox؛ ثم اختبار YouTube والفيديو والصوت؛ لاحقاً دمج التغييرات المثبتة في مصدر APK |
@@ -54,3 +54,18 @@
 
 ### Clipboard bridge checkpoint — 2026-12-18
 نتيجة اختبار Termux:X11: خيار Clipboard sharing مضبوط ON. النسخ من Ubuntu/X11 إلى Android نجح وتأكد بلصق النص في تطبيق Android. النسخ من Android إلى Ubuntu لم ينجح؛ قراءة X11 بقيت على النص القديم. لا تعتبر الحافظة ثنائية الاتجاه جاهزة. تفاصيل الاختبار والخطوة التشخيصية التالية في [سجل Linux-X6870](./docs/LINUX_X6870_PROGRESS.md).
+
+
+## Android — تحديث تنفيذ موثق في 2026-12-19
+
+- مساحة العمل المحلية عبر RDC: ~/AI-QUANT-X-ANDROID-QWEN-WORK.
+- الفرع: integration/qwen35-android-standalone، HEAD: 8a7fd59.
+- APK Debug: 0.5.0-parity-hardening، versionCode 5، package com.aiquantx.android، target SDK 36، ARM64.
+- Gradle BUILD SUCCESSFUL؛ zipalign ناجح؛ apksigner verify ناجح بتوقيع debug v2.
+- 23 اختبار Android ناجح، و262 اختبار regression من المشروع الأصلي ناجح على وحدات Python المعبأة في Android.
+- APK: 214,397,951 bytes، SHA-256: 4edef861cc376cbe4cd74e170453fe1e528a03f7cacd390fc1f4a7720bf679f2، في Downloads باسم AI-QUANT-X-Android-0.5.0-parity-hardening-debug.apk.
+- يحتوي APK على llama.cpp JNI ARM64 وDashboard Pro الأصلي وPython engine وTelegram notifier. GGUF غير مضمن عمداً ويجب استيراده داخل التطبيق.
+- Telegram commands أضيفت واختُبرت وحداتياً مع authorization وforce-exit fail-closed؛ لم يجر اختبار بوت حقيقي على الهاتف.
+- ML ما زال معطلاً لغياب نموذج artifact واعتماديات inference متوافقة ومتحقق منها.
+- لم يتم تثبيت APK أو اختبار Qwen GGUF أو PIN lifecycle أو Telegram فعلياً على Android؛ ADB لم يكن متصلاً. لا تعلن اكتمال المراحل اعتماداً على APK وحده.
+- لم يحدث دمج أو push إلى GitHub. working tree يحتوي تغييرات كثيرة سابقة وغير ملتزمة ويجب الحفاظ عليها.
