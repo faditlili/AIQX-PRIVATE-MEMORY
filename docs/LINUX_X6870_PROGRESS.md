@@ -161,3 +161,16 @@ Key verified findings:
 - `/opt/android-sdk/ndk/31.0.16996043/source.properties` identifies the installed toolchain as `31.0.16996043-beta1`, not stable.
 - Google's NDK downloads page identifies r30 (`30.0.16248370`) as latest LTS and r31 beta1 as prerelease. The listed Linux r30 package is x86_64, while the Linux ARM64 package is listed for r31 beta1. Therefore r31 beta is currently the native ARM64-host option on this phone; do not call it stable. Pin per project and validate native builds. A stable native ARM64 path requires an official ARM64 LTS package or a separate x86_64 build host.
 - The NDK shared-library probe passed, but no real Gradle/AGP app build was run in this session.
+
+
+## Clipboard bridge investigation — 2026-12-18 (Termux:X11 / XFCE)
+- Termux:X11 Android app version reported by user: `1.03.01-5fb3fe4-13.12.26`; accepted as the installed 1.03.01 line, no reinstall performed.
+- User located the setting named **Clipboard sharing** in Termux:X11 Preferences and confirmed it is **ON**.
+- Ubuntu 24.04.5 PRoot + XFCE session was already running. `~/bin/linux-x6870-gui` correctly detected this and opened an Ubuntu shell with GUI/audio environment. The recurring `groups: cannot find name for group ID 1077` message is non-fatal; shell prompt appeared.
+- `xclip` is installed inside Ubuntu. Within the active X11 session, `echo -n "UBUNTU_TO_ANDROID_TEST" | xclip -selection clipboard` succeeded, and `xclip -selection clipboard -o` returned the same text. The user then pasted `UBUNTU_TO_ANDROID_TEST` into an Android app, verifying **Ubuntu/X11 → Android** clipboard transfer.
+- Reverse direction is **not verified and currently failing**: after the user copied fresh Android-side test strings (including `ANDROID_TO_UBUNTU_TEST` and `ANDROID_CLIPBOARD_NEW_731`), `xclip -selection clipboard -o` continued to return the old `UBUNTU_TO_ANDROID_TEST` value. Clipboard sharing is ON, so do not attribute the failure to the toggle being off.
+- Running `xclip` after exiting Ubuntu in plain Termux reports that the program is not installed there; this is expected because it was installed only in Ubuntu. No need to install a second copy in Termux for the current test.
+- Earlier Termux:API CLI `termux-clipboard-get/set` calls returned exit code 0 but did not transfer clipboard contents. Do not repeat those identical tests or reinstall the companion APK without a new diagnostic reason.
+- **Current conclusion:** one-way transfer Ubuntu → Android is demonstrated; Android → Ubuntu is unresolved. Do not claim full bidirectional clipboard synchronization or create permanent clipboard wrappers yet.
+- **Next investigation:** inspect Termux:X11 clipboard receiver/logging and selection ownership/event behavior, then run one controlled Android-to-X11 test while observing whether X11 receives a selection update. Avoid repeating the same copy/read loop without new instrumentation.
+- User asked to pause and continue tomorrow. Leave the environment and settings unchanged; no package reinstalls, permission changes, root, flashing, or partition modifications.
