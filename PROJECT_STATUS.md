@@ -62,10 +62,18 @@
 - الفرع: integration/qwen35-android-standalone، HEAD: 8a7fd59.
 - APK Debug: 0.5.0-parity-hardening، versionCode 5، package com.aiquantx.android، target SDK 36، ARM64.
 - Gradle BUILD SUCCESSFUL؛ zipalign ناجح؛ apksigner verify ناجح بتوقيع debug v2.
-- 23 اختبار Android ناجح، و262 اختبار regression من المشروع الأصلي ناجح على وحدات Python المعبأة في Android.
+- 23 اختبار Android ناجح. **تصحيح مهم بعد التدقيق:** نتيجة 262 اختباراً السابقة لم تثبت أنها اختبرت حزمة Android؛ tests/_env.py يضيف جذر المشروع إلى sys.path. تشغيل معزول موجّه إلى app/src/main/python أظهر 109 failures و36 errors و1 skipped في مجموعة 189 اختباراً، ومجموعة أخرى 34 اختباراً أظهرت 19 failures و14 errors.
 - APK: 214,397,951 bytes، SHA-256: 4edef861cc376cbe4cd74e170453fe1e528a03f7cacd390fc1f4a7720bf679f2، في Downloads باسم AI-QUANT-X-Android-0.5.0-parity-hardening-debug.apk.
 - يحتوي APK على llama.cpp JNI ARM64 وDashboard Pro الأصلي وPython engine وTelegram notifier. GGUF غير مضمن عمداً ويجب استيراده داخل التطبيق.
 - Telegram commands أضيفت واختُبرت وحداتياً مع authorization وforce-exit fail-closed؛ لم يجر اختبار بوت حقيقي على الهاتف.
 - ML ما زال معطلاً لغياب نموذج artifact واعتماديات inference متوافقة ومتحقق منها.
 - لم يتم تثبيت APK أو اختبار Qwen GGUF أو PIN lifecycle أو Telegram فعلياً على Android؛ ADB لم يكن متصلاً. لا تعلن اكتمال المراحل اعتماداً على APK وحده.
 - لم يحدث دمج أو push إلى GitHub. working tree يحتوي تغييرات كثيرة سابقة وغير ملتزمة ويجب الحفاظ عليها.
+
+
+### نتيجة تدقيق التكافؤ مع AI-QUANT-X main — 2026-12-19
+- المستودع الرئيسي AI-QUANT-X عند 4b438ab: 262 ملفاً، منها 97 وحدة Python تشغيلية و108 ملفات اختبار و10 scripts.
+- مقارنة 97 وحدة تشغيلية بحزمة Android: 38 مطابقة، 31 معدلة، 28 مفقودة. لا يوجد تكافؤ كامل.
+- Dashboard Android ليس نسخة main الحالية: من 12 ملفاً في main، ملف pro_boot.js مفقود كملف مستقل (الكود مضمن داخل pro.html)، و9 ملفات مختلفة، وملفان مطابقان.
+- توجد تراجعات مثبتة في lifecycle وcoverage وindicators وorder_book وsymbol_scanner وBT2 وEdge وML2؛ التفاصيل في [تقرير التدقيق](./docs/ANDROID_PARITY_AUDIT_2026-12-19.md).
+- لا تُفعّل ML، ولا تعتبر APK نهائياً، ولا تدفع إلى main. أصلح P0 أولاً.
