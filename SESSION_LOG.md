@@ -363,3 +363,38 @@
 - القيود: لا خلط بين بوت Python وتطبيق Android؛ لا reset/clean أو حذف backups؛ لا نسخ جماعي أو استبدال عشوائي؛ لا تفعيل ML بلا نموذج واعتماديات واختبارات؛ لا live trading؛ لا ادعاء اختبار هاتف/inference/Telegram قبل إثباته؛ لا GitHub Actions؛ لا تعديل Python main دون إذن.
 - بوابة الإنجاز: تدقيق الـ28 مفقوداً والـ31 مختلفاً، اختبارات معزولة تستهدف حزمة Android فعلاً، ثم اختبار الهاتف الحقيقي. لا توصف النسخة بالمطابقة أو النهائية قبل ذلك.
 - نقطة البدء غداً: قراءة خطة الغد وتقرير parity، فحص Git branches/working tree، والتحقق من حالة رفع APK Release قبل أي تعديل.
+
+
+## 2026-12-19 — Android 7.2.1 runtime diagnostics and recovery checkpoint
+
+### User-visible issue
+- Updated 7.2.1 app displays the UI but engine and all reported connections fail; older app still displays/works as previously reported.
+- Status observations: Qwen green, market/platform red, Spot/Futures unavailable, Paper engine stopped.
+- Retry button in `pro_core.js` only invokes `Q.refresh()`; it does not restart the engine.
+
+### Changes recorded
+- Added RuntimeDiagnostics bridge and initialized it from AIQuantXApplication.
+- Added shared process lock to LocalDiagnosticsLog.
+- Added Qwen model-session lifecycle diagnostics without prompt/output logging.
+- Added Telegram polling/API diagnostic events with bounded backoff and no credential/chat/message logging.
+- Added Android bridge and EngineForegroundService lifecycle diagnostics.
+- Latest service change isolates Telegram credential/Keystore setup errors so they do not prevent attempting Python engine startup.
+- Preserved existing AppRoot.kt local edits.
+
+### Verification
+- Ran `./gradlew --offline --no-daemon :app:compileDebugKotlin :model-manager:test`.
+- Result: BUILD SUCCESSFUL in 1m 56s; 89 actionable tasks (2 executed, 87 up-to-date); exit code 0.
+- `:app:compileDebugKotlin` succeeded. `:model-manager:test` was UP-TO-DATE, so do not claim fresh test execution.
+- No APK build/install, no device runtime verification, no connection/Telegram/Qwen/background validation. Root cause remains unconfirmed.
+
+### Access limitation
+- RDC quota was reported at approximately 99%. Availability after that point is unknown; do not assume it can be used. If available, use a single focused log collection.
+
+### Next step
+- Reproduce the failure on the phone, collect filtered logcat and app-private diagnostics, identify the first causal exception, then patch only that demonstrated cause. Build/install one final APK after targeted tests and validate the real device runtime.
+
+### Safety/continuity rules
+- No duplicate project copies or additional backups.
+- Preserve all current edits; no reset, clean, deletion, broad overwrite, premature commit/push/merge, or speculative APK iterations.
+- Do not store secrets. Do not call the app fixed until engine and connections are verified on-device.
+- Full evidence and commands: [docs/ANDROID_7_2_1_RUNTIME_RECOVERY_2026-12-19.md](./docs/ANDROID_7_2_1_RUNTIME_RECOVERY_2026-12-19.md).
