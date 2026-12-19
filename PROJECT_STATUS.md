@@ -85,3 +85,12 @@
 - خط الأساس: 38 وحدة متطابقة، 31 مختلفة، 28 مفقودة؛ المطلوب معالجة الفجوات تدريجياً واختبارها.
 - الأولوية: محرك lifecycle وpreflight وmarket-intelligence API ثم Qwen advisory وEdge/ML2 والبيانات وBT2 والاستراتيجيات ثم Dashboard Pro.
 - لا تعتبر النسخة مطابقة أو نهائية قبل اختبارات Android المعزولة والاختبار الفعلي على الهاتف.
+
+
+## Android 7.2.1 — runtime recovery status (2026-12-19)
+- **Current:** diagnosing runtime startup failure in `AI-QUANT-X-Android` 7.2.1; UI appears but engine/connections do not.
+- **Verified:** Kotlin compile task succeeded after diagnostics/service changes.
+- **Not verified:** APK build/install, Python engine startup, market/Spot/Futures connectivity, Telegram, Qwen inference, background persistence. Root cause is not yet known.
+- **Next:** collect focused logcat + app diagnostics after reproducing; inspect first causal exception; make evidence-based fix; one final APK after targeted tests.
+- **Constraints:** no duplicate copies/backups, preserve working-tree edits, no destructive Git operations, no speculative APKs, no Actions, no secrets.
+- Detailed record: [docs/ANDROID_7_2_1_RUNTIME_RECOVERY_2026-12-19.md](./docs/ANDROID_7_2_1_RUNTIME_RECOVERY_2026-12-19.md).
