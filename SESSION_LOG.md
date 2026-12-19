@@ -273,3 +273,59 @@
 - Corrected prior test claim: tests/_env.py inserts project root first, so the earlier 262-test run cannot be claimed as testing app/src/main/python. Isolated selected regression runs against Android package produced 189 tests: 109 failures, 36 errors, 1 skipped; another 34 tests: 19 failures, 14 errors. The wider isolated suite was interrupted during a long optimizer noise test and is incomplete.
 - Android-specific tests remain 23 passed; Gradle debug build, zipalign and apksigner passed. No Android install/launch or real Qwen/PIN/Telegram device validation.
 - Full audit report: docs/ANDROID_PARITY_AUDIT_2026-12-19.md.
+
+
+## 2026-12-19 — توحيد تطبيق Android ودمج Qwen محلياً
+
+### نطاق العمل
+- مساحة العمل: `~/AI-QUANT-X-ANDROID-QWEN-WORK`.
+- الفرع المحلي: `integration/qwen35-android-standalone`، HEAD الأساسي قبل تعديلات اليوم `8a7fd59` (فرع `android/standalone-v1`).
+- لم تُجرَ عمليات reset أو clean أو حذف للـ backups؛ بقيت تغييرات working tree السابقة محفوظة.
+- مستودع `AI-QUANT-X-Android-work` فرعه `main` يحتوي مشروع بوت Python (README يصف Railway/Termux)، لذلك لا يجوز استبداله بتطبيق Android. مستودع `AI-QUANT-X-Android` هو مستودع التطبيق الأصلي وله main مستقل صغير/Stage 0. لا تعتبر أي نسخة منشورة حتى يتم وضع التطبيق فيه بشكل صحيح ومراجعة اختلاف الشجرة.
+
+### دمج Qwen داخل APK
+- ملف النموذج المضمّن: `app/src/main/assets/models/Qwen3.5-2B-Q4_K_M.gguf`.
+- الحجم: 1,280,835,840 bytes.
+- SHA-256: `aaf42c8b7c3cab2bf3d69c355048d4a0ee9973d48f16c731c0520ee914699223`، مطابق للملف المصدر.
+- `app/build.gradle.kts`: ملف gguf غير مضغوط داخل APK لدعم الاستخراج/الـ mmap.
+- `QwenRuntimeProvider`: تثبيت تلقائي من APK assets إلى app-private storage، تحقق الحجم وSHA-256 وGGUF magic، مساحة احتياطية، نسخ ذري عبر .part.
+- ربط مساعد Compose ومحرك Python Android بمزود runtime واحد عبر `QwenRuntimeBridge`/JNI؛ Qwen استشاري فقط ولا يملك واجهات تنفيذ صفقات أو تعديل المخاطر.
+- الافتراضي Android: Qwen enabled advisory. لا يوجد اختيار نموذج أو استيراد يدوي في واجهة المستخدم بعد آخر تعديل؛ Qwen3.5-2B هو النموذج الثابت.
+- أزيلت شاشة ModelManagerScreen ومسار models من AppRoot لتجنب الواجهة القديمة/المتداخلة.
+
+### الواجهة والحماية والخلفية
+- شاشة Qwen أصبحت مساحة مركزة وليست AppRoot القديم؛ زر Qwen داخل Dashboard يفتح المساعد ثم الرجوع يعود إلى لوحة Pro.
+- PIN: جلسة فتح persistent بعد نجاح التحقق لتجنب طلب الرمز عند كل عودة/فتح؛ لا يعني ذلك إزالة PIN كحاجز أول مرة. يعتمد المستخدم على قفل Android لحماية الجهاز بعد تفعيل بقاء الجلسة.
+- شاشة الحماية تستخدم palette داكنة سوداء مع accent ليموني مشابه للوحة.
+- زر إعدادات Telegram مضبوط ضمن قياس/محاذاة حقل PIN.
+- رجوع التطبيق يرسل Activity إلى الخلفية بدلاً من إنهاء التطبيق، وEngineForegroundService موجود في manifest لتشغيل المحرك بخدمة أمامية وإشعار مستمر.
+- Android قد يوقف الخدمة/العملية بسبب سياسات البطارية أو القيود؛ الاستمرار الفعلي بعد قتل العملية أو reboot لم يُختبر.
+
+### البناء والتحقق
+- Gradle: `BUILD SUCCESSFUL in 1m 58s`، 194 actionable tasks (10 executed، 184 up-to-date).
+- APK: `app/build/outputs/apk/debug/app-debug.apk`.
+- الحجم: 1,495,715,231 bytes.
+- SHA-256 APK: `6e4c532fd4cc3c996ceca762bfcabe300fb13020aa624c479532b91102209256`.
+- النسخة نُسخت إلى الهاتف: `/storage/emulated/0/Download/AI-QUANT-X-Android-Unified-Qwen-debug.apk`، وتطابق SHA مع build output.
+- `zipalign -c 4` و`apksigner verify` نجحا.
+- تحقق استخراج GGUF من APK: بصمته مطابقة تماماً للقيمة أعلاه، وظهر كملف uncompressed في `assets/models/`.
+- تحقق نصي من إزالة عناصر اختيار/استيراد النموذج نجح.
+- تحذير Gradle غير الحرج: `TRIM_MEMORY_RUNNING_LOW` deprecated.
+- `:ui:testDebugUnitTest` كان NO-SOURCE في build أقدم؛ لا تُحوّل ذلك إلى اختبار ناجح. لا يوجد اختبار end-to-end جديد.
+
+### ما لم يُختبر / القيود
+- لا ADB device متصل في البيئة؛ لم يتم تثبيت APK فعلياً أو فحص الواجهة على الهاتف.
+- Qwen inference داخل APK غير مثبت؛ تم التحقق من البناء والتغليف والبصمة فقط، لا من تشغيل JNI/llama.cpp مع النموذج على Android.
+- لم يُثبت أن Qwen يتم تحميله في RAM تلقائياً دون فتح المساعد؛ التثبيت يبدأ عند تهيئة QwenRuntimeProvider، والتحميل الفعلي مرتبط بفتح المساعد/طلب inference.
+- خدمة الخلفية ودوامها بعد force-stop/reboot/قيود البطارية غير مختبرة.
+- استمرار جلسة PIN بعد عملية قتل كاملة/إعادة تشغيل الجهاز غير مختبر؛ لا توصف بأنها تحقق أمني نهائي.
+- Telegram polling/callbacks لم تختبر مباشرة على الهاتف.
+- ML يبقى معطلاً عمداً لغياب model artifact واعتماديات inference المثبتة؛ لا تفعل ML أو تضع عتبة ثقة شكلية.
+- الاختبارات المعزولة السابقة لا تثبت parity؛ راجع تقرير ANDROID_PARITY_AUDIT_2026-12-19.
+
+### ملفات/حالة Git
+- APK موجود في Downloads على الهاتف، لكنه artifact debug وليس release.
+- working tree لا يزال يحوي تعديلات وحذوفات tracked وملفات untracked ونسخ backup؛ لا تستخدم `git add -A` قبل استبعاد `.cxx/` وملفات `.before-*` و`.pre-*` والملفات المؤقتة ومراجعة قائمة الملفات.
+- `AI-QUANT-X-Android-work/main` هو مشروع بوت Python، لا ترفع تطبيق Android فوقه.
+- المطلوب عند الاستئناف: مراجعة main في `AI-QUANT-X-Android`، ثم نقل/نشر مصدر التطبيق بعناية. ملف GGUF حجمه 1.28GB يتجاوز حد الملفات العادية في GitHub؛ يلزم Git LFS أو توزيع النموذج كـ Release asset، ولا تضعه كـ blob Git عادي.
+- لا تدّعِ push/commit حتى يتم التحقق من remote commit SHA والملفات بعد الدفع.
