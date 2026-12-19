@@ -77,3 +77,11 @@
 - Dashboard Android ليس نسخة main الحالية: من 12 ملفاً في main، ملف pro_boot.js مفقود كملف مستقل (الكود مضمن داخل pro.html)، و9 ملفات مختلفة، وملفان مطابقان.
 - توجد تراجعات مثبتة في lifecycle وcoverage وindicators وorder_book وsymbol_scanner وBT2 وEdge وML2؛ التفاصيل في [تقرير التدقيق](./docs/ANDROID_PARITY_AUDIT_2026-12-19.md).
 - لا تُفعّل ML، ولا تعتبر APK نهائياً، ولا تدفع إلى main. أصلح P0 أولاً.
+
+
+## Android — خطة الاستئناف التالية (2026-12-20)
+- خطة الغد محفوظة في [docs/ANDROID_PARITY_PLAN_2026-12-20.md](./docs/ANDROID_PARITY_PLAN_2026-12-20.md).
+- المرجع الفني: [تقرير تكافؤ Android بتاريخ 2026-12-19](./docs/ANDROID_PARITY_AUDIT_2026-12-19.md).
+- خط الأساس: 38 وحدة متطابقة، 31 مختلفة، 28 مفقودة؛ المطلوب معالجة الفجوات تدريجياً واختبارها.
+- الأولوية: محرك lifecycle وpreflight وmarket-intelligence API ثم Qwen advisory وEdge/ML2 والبيانات وBT2 والاستراتيجيات ثم Dashboard Pro.
+- لا تعتبر النسخة مطابقة أو نهائية قبل اختبارات Android المعزولة والاختبار الفعلي على الهاتف.
