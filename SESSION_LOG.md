@@ -353,3 +353,13 @@
 - بدأ أيضاً build تحقق مستقل من clone النشر `AIQX-ANDROID-PUBLISH` باستخدام Gradle/NDK على الهاتف؛ آخر حالة كانت native llama.cpp CMake/Ninja compile قيد التنفيذ، ولم تظهر نتيجة نهائية بعد. لا تدّعِ نجاح هذا البناء حتى ظهور `BUILD SUCCESSFUL`.
 - لا يوجد ADB device؛ لا تثبيت أو اختبار end-to-end على Android.
 - عند الاستئناف: أولاً تحقق من انتهاء PID رفع Release (كان PID 15452) ثم افحص `gh release view v0.5.0-unified-qwen --json assets,url`. ثم تحقق من نتيجة Gradle PID 11510. إذا اكتمل APK asset، تحقق من اسمه وحجمه وchecksum/رابط التنزيل. لا تستخدم Actions.
+
+
+## 2026-12-19 — حفظ خطة استكمال تكافؤ Android لليوم التالي
+- طلب المستخدم حفظ خطة الغد في كتاب الذاكرة حتى لا تضيع.
+- أُنشئ الملف `docs/ANDROID_PARITY_PLAN_2026-12-20.md` على main، commit: `47182da14846563249c43b6c39dd23894311d1e6`.
+- الخطة مبنية على تدقيق 2026-12-19: 38 وحدة متطابقة، 31 معدلة، 28 مفقودة؛ Dashboard الرئيسي 12 ملفاً وAndroid 11 (مع دمج pro_boot.js داخل pro.html).
+- ترتيب الغد: (1) preflight ومحرك lifecycle وmarket_intelligence API، (2) مراجعة Qwen analyst مع إبقائه Advisory عبر JNI، (3) Edge/ML2/training_data/data_lifecycle، (4) multisymbol/selection_bias/BT2 واختبارات parity، (5) مزامنة Dashboard Pro من المصدر الرئيسي.
+- القيود: لا خلط بين بوت Python وتطبيق Android؛ لا reset/clean أو حذف backups؛ لا نسخ جماعي أو استبدال عشوائي؛ لا تفعيل ML بلا نموذج واعتماديات واختبارات؛ لا live trading؛ لا ادعاء اختبار هاتف/inference/Telegram قبل إثباته؛ لا GitHub Actions؛ لا تعديل Python main دون إذن.
+- بوابة الإنجاز: تدقيق الـ28 مفقوداً والـ31 مختلفاً، اختبارات معزولة تستهدف حزمة Android فعلاً، ثم اختبار الهاتف الحقيقي. لا توصف النسخة بالمطابقة أو النهائية قبل ذلك.
+- نقطة البدء غداً: قراءة خطة الغد وتقرير parity، فحص Git branches/working tree، والتحقق من حالة رفع APK Release قبل أي تعديل.
