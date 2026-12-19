@@ -329,3 +329,27 @@
 - `AI-QUANT-X-Android-work/main` هو مشروع بوت Python، لا ترفع تطبيق Android فوقه.
 - المطلوب عند الاستئناف: مراجعة main في `AI-QUANT-X-Android`، ثم نقل/نشر مصدر التطبيق بعناية. ملف GGUF حجمه 1.28GB يتجاوز حد الملفات العادية في GitHub؛ يلزم Git LFS أو توزيع النموذج كـ Release asset، ولا تضعه كـ blob Git عادي.
 - لا تدّعِ push/commit حتى يتم التحقق من remote commit SHA والملفات بعد الدفع.
+
+
+## 2026-12-19 — رفع تطبيق Android مباشرة من Termux إلى GitHub main
+
+- المستخدم طلب صراحةً الرفع المباشر من Termux وعدم استخدام GitHub Actions؛ تم الالتزام بذلك باستخدام Git المحلي وGitHub CLI على Termux.
+- المستودع الصحيح: `faditlili/AI-QUANT-X-Android`، وليس `AI-QUANT-X-Android-work` الذي يحتوي مشروع Python bot.
+- تمت مزامنة مصدر Android إلى clone نشر منفصل `~/AIQX-ANDROID-PUBLISH` مع استبعاد APK وGGUF وملفات البيئة والأسرار.
+- تم دفع المصدر مباشرة إلى `main`:
+  - commit `823b815` — `Build unified standalone Android app with bundled Qwen integration`.
+  - commit `b44a149` — `chore: exclude native build outputs from source control`.
+  - تحقق remote: `refs/heads/main = b44a149555429e1601f0136a8580d51814e1e99e`.
+- تنبيه تاريخ Git: commit الأول تضمّن بالخطأ 102 ملفاً مولداً تحت `ai-runtime/.cxx/`؛ commit الثاني أزالها من شجرة main وأضاف قواعد تجاهل `.cxx` وGradle build outputs. لا تزال هذه الملفات في تاريخ commit الأول، لكن الشجرة الحالية لا تتعقبها.
+- تم تثبيت Git LFS في Termux، لكن لم نستخدمه لرفع GGUF كـ Git object؛ النموذج 1,280,835,840 bytes ويُوزع مع APK بدلاً من ذلك.
+- تم بدء إنشاء GitHub Release مباشرة من Termux عبر `gh release create`:
+  - tag: `v0.5.0-unified-qwen`
+  - title: `AI-QUANT-X Android Unified Qwen 0.5.0 (Debug)`
+  - الرابط: `https://github.com/faditlili/AI-QUANT-X-Android/releases/tag/untagged-4e4fedceb9364552a228`
+  - آخر تحقق أثناء الجلسة أظهر `assets: []`، أي إن رفع APK بحجم 1,495,715,231 bytes ما زال جارياً ولم يثبت اكتماله بعد. لا تقل إنه اكتمل قبل ظهور APK في assets.
+- APK الموجود في worktree الأصلي، والذي بدأ رفعه مباشرة، SHA-256:
+  `6e4c532fd4cc3c996ceca762bfcabe300fb13020aa624c479532b91102209256`.
+- GGUF المضمّن: SHA-256 `aaf42c8b7c3cab2bf3d69c355048d4a0ee9973d48f16c731c0520ee914699223`.
+- بدأ أيضاً build تحقق مستقل من clone النشر `AIQX-ANDROID-PUBLISH` باستخدام Gradle/NDK على الهاتف؛ آخر حالة كانت native llama.cpp CMake/Ninja compile قيد التنفيذ، ولم تظهر نتيجة نهائية بعد. لا تدّعِ نجاح هذا البناء حتى ظهور `BUILD SUCCESSFUL`.
+- لا يوجد ADB device؛ لا تثبيت أو اختبار end-to-end على Android.
+- عند الاستئناف: أولاً تحقق من انتهاء PID رفع Release (كان PID 15452) ثم افحص `gh release view v0.5.0-unified-qwen --json assets,url`. ثم تحقق من نتيجة Gradle PID 11510. إذا اكتمل APK asset، تحقق من اسمه وحجمه وchecksum/رابط التنزيل. لا تستخدم Actions.
