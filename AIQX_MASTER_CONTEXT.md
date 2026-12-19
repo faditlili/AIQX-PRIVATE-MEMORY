@@ -363,3 +363,14 @@ The installed NDK is `31.0.16996043-beta1`, not stable. Google's downloads page 
 - Missing/partial features: market intelligence route, preflight, Qwen engine advisory integration, full Telegram command parity, automatic/offsite backup, training archive/lifecycle manager, Edge runtime, historical downloader workflow, and continuous foreground service.
 - The original AI-QUANT-X-Android main at f47e46f is a 10-file Stage-0 spike, not the Python trading engine. Do not conflate it with AI-QUANT-X main.
 - Full report: docs/ANDROID_PARITY_AUDIT_2026-12-19.md in the private memory repository.
+
+
+## 15) Android 7.2.1 runtime recovery — checkpoint 2026-12-19
+- Target app: `faditlili/AI-QUANT-X-Android`, versionName 7.2.1, versionCode 6; local publishing clone `~/AIQX-ANDROID-PUBLISH`, branch main.
+- User-visible issue: updated app shows UI but engine and all reported connections fail; older app still displays/works as previously reported. Qwen showed green, market/platform red, Spot/Futures unavailable, Paper engine stopped. UI retry only calls `Q.refresh()`, not engine restart.
+- Added diagnostics bridge/logger and startup/service/Telegram/model events. Latest service patch isolates Telegram credential/Keystore setup so its failure should not block the engine-start attempt; this is not yet device-verified.
+- Verified build task: `./gradlew --offline --no-daemon :app:compileDebugKotlin :model-manager:test` → BUILD SUCCESSFUL, 89 tasks (2 executed, 87 up-to-date). Kotlin compile succeeded; model-manager:test was UP-TO-DATE, not freshly executed.
+- No APK assembled/installed in this checkpoint. No on-device logs, engine, market connectivity, Telegram, Qwen inference, or background-survival verification yet. Root cause remains unknown.
+- RDC quota was at approximately 99%; do not assume more calls are available. Prefer one focused log collection.
+- Detailed file list, evidence boundaries, log commands, next steps and constraints: [Android 7.2.1 Runtime Recovery](./docs/ANDROID_7_2_1_RUNTIME_RECOVERY_2026-12-19.md).
+- Permanent constraints: no duplicate project/backup copies; preserve AppRoot.kt and all existing edits; no reset/clean/delete/overwrite; no speculative APK churn; no claim of resolution before actual device validation; no secrets in memory.
