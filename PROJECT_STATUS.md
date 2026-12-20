@@ -94,3 +94,16 @@
 - **Next:** collect focused logcat + app diagnostics after reproducing; inspect first causal exception; make evidence-based fix; one final APK after targeted tests.
 - **Constraints:** no duplicate copies/backups, preserve working-tree edits, no destructive Git operations, no speculative APKs, no Actions, no secrets.
 - Detailed record: [docs/ANDROID_7_2_1_RUNTIME_RECOVERY_2026-12-19.md](./docs/ANDROID_7_2_1_RUNTIME_RECOVERY_2026-12-19.md).
+
+
+## AI-QUANT-X Android 7.2.2 — لقطة 2026-12-20
+
+**الحالة: مصدر GitHub وTermux متطابقان؛ APK المثبت غير مطابق لأصول المصدر؛ الإصلاح التشغيلي غير مكتمل التحقق.**
+
+- فرع الإصلاح: `fix/android-7.2.2-repair`، HEAD: `751ba9f61e6386aff1db2921ffc1473bf3b4e826`.
+- Tree SHA في GitHub وTermux: `26a83a85cb3a0a04d242b4d35da1429b2b23c3f3` — تطابق الملفات المتتبعة.
+- APK المثبت metadata: versionName 7.2.2 / versionCode 7؛ لكن أصول dashboard الثلاثة التي فُحصت لا تطابق المصدر الحالي. SHA-256 للـ APK المثبت والمنسوخ إلى Downloads: `60bf3b1e0331608dac5c872fe60293773e4c77c4ce0a63222e1815b9ac5428d6`.
+- تم حذف backup الجزئي القديم `AIQX-QWEN-5STATE-BACKUP-20261220-01/` فقط بناءً على طلب صريح؛ التحقق أكد اختفاءه وGit working tree نظيف.
+- Qwen state wiring موجود في المصدر، لكن Qwen inference على APK الحالي غير مثبت. Telegram وWebSocket/reconnect لم يثبتا باختبار حي بعد هذا المصدر.
+- لم يتم بناء أو تثبيت APK جديد. لا تعتبر 7.2.2 المثبتة نسخة الإصلاح الحالية.
+- التفاصيل الكاملة والأخطاء والبصمات والقرارات وخطة الاستئناف: [سجل جلسة 20 ديسمبر](./docs/ANDROID_7_2_2_REPAIR_SESSION_2026-12-20.md).
