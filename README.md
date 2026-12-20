@@ -21,6 +21,8 @@
 
 ## خريطة المستودع
 
+## 13. [سجل تدقيق وإصلاح Android 7.2.2 — 2026-12-20](./docs/ANDROID_7_2_2_REPAIR_SESSION_2026-12-20.md) — تطابق GitHub/Termux، اختلاف APK المثبت، فحص Qwen، حذف backup بإذن المستخدم، وما لم يثبت بعد.
+
 ```text
 AIQX-PRIVATE-MEMORY/
 ├── README.md
