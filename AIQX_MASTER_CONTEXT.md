@@ -374,3 +374,14 @@ The installed NDK is `31.0.16996043-beta1`, not stable. Google's downloads page 
 - RDC quota was at approximately 99%; do not assume more calls are available. Prefer one focused log collection.
 - Detailed file list, evidence boundaries, log commands, next steps and constraints: [Android 7.2.1 Runtime Recovery](./docs/ANDROID_7_2_1_RUNTIME_RECOVERY_2026-12-19.md).
 - Permanent constraints: no duplicate project/backup copies; preserve AppRoot.kt and all existing edits; no reset/clean/delete/overwrite; no speculative APK churn; no claim of resolution before actual device validation; no secrets in memory.
+
+
+## 16) Android 7.2.3 — Qwen latency and transient UI disconnect (2026-12-20)
+- Current review target: `AIQX-ANDROID-PUBLISH`, versionName 7.2.3 / versionCode 8, branch `fix/android-7.2.2-repair`, base commit `751ba9f61e6386aff1db2921ffc1473bf3b4e826`.
+- Preserve the 12 local modifications listed in the 2026-12-20 Qwen review; do not reset/clean or replace them.
+- User reports delayed Qwen reply followed by temporary UI connection loss; once connection returns, the delayed answer arrives. Treat as a strong symptom of blocked/queued inference or response delivery, not proof of a permanent engine crash.
+- Suspected architecture: chat and advisory analyst share one Qwen session behind Mutex; native C++ generation/status calls share a mutex; Python's synchronous availability check may block the Python event loop while generation holds the native lock. Timeout of `asyncio.to_thread` does not necessarily stop the underlying JNI thread. These are plausible mechanisms, not yet confirmed by live device logs.
+- UI has no fully wired stop control in the reviewed path, no true token streaming, and hiding assistant UI does not cancel generation. Dashboard polling and REST price retrieval may add load and delay.
+- Verification boundaries: source syntax and Kotlin compile checks passed as recorded; one Python test failed due to stale 7.2.2 expectation against 7.2.3; no confirmed on-device inference/WebSocket end-to-end proof. Do not claim all tests passed.
+- User has limited resources and explicitly fears losing the project. Prefer incremental, low-cost, reversible work. Preserve all current edits; no destructive Git actions, duplicate repair branches/copies, speculative builds, or APK installs without permission.
+- Detailed checkpoint and proposed repair sequence: [docs/ANDROID_7_2_3_QWEN_CONNECTION_REVIEW_2026-12-20.md](./docs/ANDROID_7_2_3_QWEN_CONNECTION_REVIEW_2026-12-20.md).
