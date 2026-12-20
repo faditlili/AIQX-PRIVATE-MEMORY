@@ -398,3 +398,17 @@
 - Preserve all current edits; no reset, clean, deletion, broad overwrite, premature commit/push/merge, or speculative APK iterations.
 - Do not store secrets. Do not call the app fixed until engine and connections are verified on-device.
 - Full evidence and commands: [docs/ANDROID_7_2_1_RUNTIME_RECOVERY_2026-12-19.md](./docs/ANDROID_7_2_1_RUNTIME_RECOVERY_2026-12-19.md).
+
+
+## 2026-12-20 — تدقيق وإصلاح AI-QUANT-X Android 7.2.2
+
+- السجل التفصيلي الكامل: [docs/ANDROID_7_2_2_REPAIR_SESSION_2026-12-20.md](./docs/ANDROID_7_2_2_REPAIR_SESSION_2026-12-20.md).
+- تم التحقق من تطابق HEAD وشجرة Git بين GitHub وTermux: commit `751ba9f61e6386aff1db2921ffc1473bf3b4e826` وtree SHA `26a83a85cb3a0a04d242b4d35da1429b2b23c3f3`. هذا يثبت تطابق الملفات المتتبعة فقط، ولا يثبت تطابق APK المثبت.
+- فُحص مجلد `AIQX-QWEN-5STATE-BACKUP-20261220-01/`؛ اتضح أنه backup جزئي وقديم/مختلف عن المصدر الحالي. حُذف هذا المجلد المحدد فقط بناءً على طلب المستخدم، وتحقق عدم وجوده بعدها. بقي Git working tree نظيفاً.
+- APK المثبت يحمل metadata الإصدار 7.2.2 / versionCode 7، لكن SHA-256 لأصول `pro_core.js` و`pro.css` و`pro_i18n.js` داخله تختلف عن أصول المصدر الحالي. لذلك APK المثبت ليس مبنياً من المصدر الحالي الذي تمت مطابقته.
+- لم يُبنَ أو يُثبّت APK جديد بعد هذا التدقيق.
+- مصدر Qwen يتضمن state machine متعددة الحالات وربط `getQwenModelState()` ومؤشرات واجهة؛ هذا توصيف للمصدر وليس إثباتاً أن runtime أو inference يعملان في APK المثبت.
+- Telegram وWebSocket/reconnect ما زالا غير مثبتين باختبار حي على الهاتف. لا تعلن إصلاحهما.
+- لم تُعَد كل الاختبارات السابقة في هذه الجولة؛ الاختبارات السابقة تبقى أدلة تاريخية فقط.
+- التزامات المستخدم: العمل داخل المشروع الأصلي فقط، لا Axiom، لا نسخ/فروع إصلاح متفرقة، لا APK تجريبي، لا تغيير شكل الواجهة، وعدم حذف أي backup آخر دون إذن.
+- النتيجة المحورية: تم كشف عدم تطابق APK المثبت مع source tree رغم تطابق رقم الإصدار؛ الإصلاح التشغيلي النهائي لم يثبت بعد.
