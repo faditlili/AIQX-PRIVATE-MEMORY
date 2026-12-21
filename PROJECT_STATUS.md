@@ -116,3 +116,18 @@
 - **اختبارات:** Python syntax وJS syntax وKotlin/Android compile و`git diff --check` اجتازت الفحوص المذكورة؛ اختبار Python واحد فشل بسبب توقع version 7.2.2 بدلاً من 7.2.3. لا إثبات لاختبار Qwen inference أو WebSocket أو engine end-to-end على الهاتف.
 - **حماية:** توجد 12 تعديلاً محلياً يجب الحفاظ عليها. لا reset/clean أو حذف أو استبدال أو تثبيت APK أو بناء متكرر دون إذن وخطة.
 - **الحالة:** تشخيص وخطة فقط؛ لم يبدأ الإصلاح ولم تثبت المعالجة. التفاصيل: [سجل مراجعة Qwen 7.2.3](./docs/ANDROID_7_2_3_QWEN_CONNECTION_REVIEW_2026-12-20.md).
+
+
+## AI-QUANT-X Android — Dual-engine / MLC checkpoint (2026-12-21)
+
+**الحالة: Debug APK بُنيت ووقّعت بنجاح؛ تشغيل المحركين على الهاتف ما زال غير مثبت.**
+
+- مساحة العمل: `AIQX-ANDROID-PUBLISH` على Termux/Ubuntu؛ الفرع المسجل `fix/android-7.2.2-repair`، قاعدة المصدر `751ba9f61e6386aff1db2921ffc1473bf3b4e826`.
+- تم تسجيل بنية المحركين: Qwen3.5-2B أساسي + Qwen3-0.6B MLC reviewer، مع `DualModelOrchestrator` و`MlcReviewerRuntime` وinstaller وواجهة حالتين.
+- Android MLC runtime/model library وconfig أُدرجت في APK. وجود المكتبة لا يثبت نجاح OpenCL أو inference.
+- Debug APK: 186,956,247 bytes؛ SHA-256 `55e6e3068cc0d8173a16fa189c03e2bb33b127bf969932ea313f59dfa6f587c7`؛ توقيع v2 تحقق. هذه ليست Release نهائية.
+- نموذج 0.6B MLC موجود بحسب الجرد السابق، لكن مطابقة ZIP SHA مع installer الحالي ما زالت مطلوبة. ملف Qwen3.5-2B GGUF موجود؛ لا تعِد تنزيله. اكتمال مجلد MLC 2B غير مثبت.
+- **غير مثبت:** تثبيت APK الحالية على الهاتف، primary inference، reviewer inference، OpenCL داخل التطبيق، التناوب بين المحركين، استعادة الأساسي عند وصول طلب جديد، واختبارات end-to-end.
+- لا تعتمد 28/28 tests؛ راجع تقارير XML أولاً. Python سبق أن سجل 5 passed و1 failed بسبب توقع قديم، ولا يوجد هنا إثبات إعادة تشغيل ناجحة كاملة.
+- التفاصيل والأوامر والبصمات وحدود الدليل وخطة الاستئناف: [تقرير Dual Engine / MLC بتاريخ 2026-12-21](./docs/ANDROID_DUAL_ENGINE_MLC_PROGRESS_2026-12-21.md).
+- حافظ على جميع التعديلات الحالية؛ لا reset/clean أو إعادة تنزيل للنماذج أو بناء متكرر بلا داعٍ. لا تعلن الاكتمال قبل اختبار فعلي على الهاتف.
