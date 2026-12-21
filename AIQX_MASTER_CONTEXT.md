@@ -385,3 +385,14 @@ The installed NDK is `31.0.16996043-beta1`, not stable. Google's downloads page 
 - Verification boundaries: source syntax and Kotlin compile checks passed as recorded; one Python test failed due to stale 7.2.2 expectation against 7.2.3; no confirmed on-device inference/WebSocket end-to-end proof. Do not claim all tests passed.
 - User has limited resources and explicitly fears losing the project. Prefer incremental, low-cost, reversible work. Preserve all current edits; no destructive Git actions, duplicate repair branches/copies, speculative builds, or APK installs without permission.
 - Detailed checkpoint and proposed repair sequence: [docs/ANDROID_7_2_3_QWEN_CONNECTION_REVIEW_2026-12-20.md](./docs/ANDROID_7_2_3_QWEN_CONNECTION_REVIEW_2026-12-20.md).
+
+
+## 17) Android dual-engine / MLC checkpoint — 2026-12-21
+
+- Current Android work area: `~/AIQX-ANDROID-PUBLISH` (absolute Termux path: `/data/data/com.termux/files/home/AIQX-ANDROID-PUBLISH`), branch `fix/android-7.2.2-repair`, recorded base commit `751ba9f61e6386aff1db2921ffc1473bf3b4e826`. Preserve uncommitted work; do not reset/clean or create scattered repair copies.
+- Product target: Qwen3.5-2B remains primary; Qwen3-0.6B via MLC is the automatic reviewer. Primary response must take precedence; reviewer runs after it and yields to a new interactive request. Single-resident native engine sequencing is intended to avoid concurrent native model residency.
+- Added/modified source components in the working tree include `DualModelOrchestrator.kt`, `MlcReviewerRuntime.kt`, `MlcReviewerModelInstaller.kt`, `mlc4j/`, and `AppRoot.kt` status cards. This is a recorded local source state, not proof that these edits were pushed to the Android application repository.
+- A Debug APK was built successfully and v2 signature verified on 2026-12-21: size 186,956,247 bytes; SHA-256 `55e6e3068cc0d8173a16fa189c03e2bb33b127bf969932ea313f59dfa6f587c7`. It contains the MLC Android runtime library and `mlc-app-config.json`; it is not a final Release.
+- Qwen3-0.6B MLC package exists locally according to the previous inventory; recheck archive SHA against installer before import. Qwen3.5-2B GGUF exists and must not be downloaded again. Completeness of the separate Qwen3.5-2B MLC directory is unverified.
+- On-device installation, OpenCL initialization, actual primary/reviewer inference, preemption, and end-to-end two-engine handoff remain unverified. Do not claim the app is complete until these are demonstrated.
+- Full evidence and next steps: [docs/ANDROID_DUAL_ENGINE_MLC_PROGRESS_2026-12-21.md](./docs/ANDROID_DUAL_ENGINE_MLC_PROGRESS_2026-12-21.md). Session chronology is in `SESSION_LOG.md`; current snapshot is in `PROJECT_STATUS.md`.
