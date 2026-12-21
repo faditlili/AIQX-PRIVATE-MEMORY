@@ -131,3 +131,14 @@
 - لا تعتمد 28/28 tests؛ راجع تقارير XML أولاً. Python سبق أن سجل 5 passed و1 failed بسبب توقع قديم، ولا يوجد هنا إثبات إعادة تشغيل ناجحة كاملة.
 - التفاصيل والأوامر والبصمات وحدود الدليل وخطة الاستئناف: [تقرير Dual Engine / MLC بتاريخ 2026-12-21](./docs/ANDROID_DUAL_ENGINE_MLC_PROGRESS_2026-12-21.md).
 - حافظ على جميع التعديلات الحالية؛ لا reset/clean أو إعادة تنزيل للنماذج أو بناء متكرر بلا داعٍ. لا تعلن الاكتمال قبل اختبار فعلي على الهاتف.
+
+## AI-QUWEN-X identity and Android blockers — 2026-12-21
+- User clarified AI-QUWEN-X is the original/main project name; AIQX-ANDROID-PUBLISH is its Android application workspace/branch.
+- User reports four open defects: Qwen status chips are oversized and slightly low; UI allows only one model; second Qwen reviewer is not visible as a real second engine; UI no longer disconnects during inference but messages still get no model response.
+- Source inspection: pro_core.js renders Qwen and Qwen 2 chips, but both use the same data-act= qwen action and open the same Compose workspace. Both share .sc.qwen-chip styling in pro.css. Status bridge getters are not proof of generation.
+- Highest priority: reproduce one failed prompt and inspect privacy-safe app diagnostics plus filtered logcat; trace submit through controller/JNI/native token generation to rendered/persisted output. Root cause and successful inference remain unverified.
+- Then implement paired primary/reviewer semantics (Qwen3.5-2B primary, Qwen3-0.6B MLC reviewer), automatic review after primary, primary priority on new messages, and truthful independent statuses. Finally resize/align the two chips with adjacent status chips.
+- No source edits, build, install, or successful inference occurred in this checkpoint.
+- Preserve Android working-tree edits and existing model files; no reset/clean, destructive overwrite, speculative APK builds, or model redownload. Do not restrict primary engine to two CPU cores.
+- Preserved ~/downloads/AIQX-debug.apk SHA256 8135dbe4a727ca6c9e99c19467518f5e4bdfafa44276fdeb3e14e48c154c876e; previously observed installed package matched.
+- Full checkpoint to be maintained in PROJECT_STATUS.md, AIQX_MASTER_CONTEXT.md, and SESSION_LOG.md.

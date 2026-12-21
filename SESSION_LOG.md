@@ -435,3 +435,6 @@
 - لم يثبت بعد تثبيت APK الحالية، أو inference للمحركين داخل التطبيق، أو OpenCL، أو دورة primary → reviewer → primary، أو أولوية الرسالة الجديدة أثناء المراجعة. لا إعلان اكتمال قبل هذه الاختبارات.
 - نتائج الاختبارات: لا تعتمد 28/28؛ أرقام Kotlin السابقة تحتاج مراجعة XML، وPython سبق أن سجل 5 نجاحات وإخفاقاً واحداً متعلقاً بتوقع قديم ولم يثبت هنا إصلاحه.
 - المستخدم صحح المقصود بوضوح: المطلوب من المساعد مباشرة تحديث مستودع الذاكرة على GitHub. هذا الإدخال والتقرير أُضيفا إلى `faditlili/AIQX-PRIVATE-MEMORY` على `main`. لم تُجرَ أي تعديلات في هذا الإجراء على مستودع تطبيق Android نفسه.
+
+## 2026-12-21 — AI-QUWEN-X blockers
+User clarified original project identity AI-QUWEN-X; AIQX-ANDROID-PUBLISH is Android app workspace. Four open issues: Qwen chips too large/low, only one model selectable, second reviewer not surfaced, and no response to messages though UI no longer disconnects during inference. Source: both pro_core.js chips use same action/workspace; shared CSS. Next: reproduce and inspect privacy-safe logs, fix primary inference end-to-end, implement paired primary/reviewer UI/orchestration, then adjust chips. No code/build/install/inference success this checkpoint. Preserve local changes and model files; no destructive git operations or model redownload.
